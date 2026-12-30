@@ -1,19 +1,20 @@
-.logo-strip {
+.content-strip {
     display: grid;
     grid-template-columns: 44px minmax(0, 1fr) 44px;
     align-items: center;
     min-height: 95px;
     container-type: inline-size;
 }
-.logo-strip button {
+.content-strip button {
     background: transparent;
     color: #bfbacb;
     border: 0;
     height: 44px;
     border-radius: 50%;
 }
-.logo-strip button:hover { color: white; background: #ffffff14; }
-.logo-strip :focus-visible { outline: 2px solid #ffc844; outline-offset: -3px; }
+.content-strip button:not([hidden]) { display: grid; place-items: center; padding: 0; }
+.content-strip button:hover { color: white; background: #ffffff14; }
+.content-strip :focus-visible { outline: 2px solid #ffc844; outline-offset: -3px; }
 .strip-track {
     display: flex;
     overflow-x: auto;
@@ -31,20 +32,23 @@
 .strip-track img { display: block; width: 100%; height: 60px; object-fit: contain; }
 @container (min-width: 480px) { .strip-track a { flex-basis: 50%; } }
 @container (min-width: 760px) { .strip-track a { flex-basis: 33.333333%; } }
-@container (min-width: 1040px) { .strip-track a { flex-basis: 25%; } }
+@container (min-width: 1040px) { .logo-track a { flex-basis: 25%; } }
 @media (hover: hover) {
-    .strip-track img { filter: grayscale(1); }
-    .strip-track a:is(:hover, :focus-visible) img { filter: none; }
+    .logo-strip .strip-track img { filter: grayscale(1); }
+    .logo-strip .strip-track a:is(:hover, :focus-visible) img { filter: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
     .strip-track { scroll-behavior: smooth; }
     .strip-track img { transition: filter .25s, transform .25s; }
-    .strip-track a:is(:hover, :focus-visible) img { transform: scale(1.05); }
+    .logo-strip .strip-track a:is(:hover, :focus-visible) img { transform: scale(1.05); }
 }
 
 
-.logo-strip { position: relative; }
-.logo-strip * { box-sizing: border-box; }
-.logo-strip button { cursor: pointer; font: 24px/1 sans-serif; }
-.logo-strip .strip-toggle { position: absolute; top: -34px; right: 0; width: 40px; height: 36px; font-size: 15px; }
-body.events-only { margin: 0; background: #07060e; padding-top: 34px; }
+.content-strip { position: relative; }
+.content-strip * { box-sizing: border-box; }
+.content-strip button { cursor: pointer; font: 24px/1 sans-serif; }
+.content-strip .strip-toggle { position: absolute; top: -34px; right: 0; width: 40px; height: 36px; font-size: 15px; }
+body.strip-only { margin: 0; background: #07060e; padding-top: 34px; }
+
+.content-strip[hidden] { display: none; }
+.strip-track { grid-column: 2; }

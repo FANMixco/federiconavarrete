@@ -4,18 +4,19 @@
    <meta charset="utf-8">
    <meta name="viewport" content="width=device-width, initial-scale=1">
    <title>As seen on</title>
-   <link href="../css/events.min.css?v=2" rel="stylesheet">
+   <link href="../css/events.min.css?v=4" rel="stylesheet">
    <script src="../js/libs/genericActs.min.js?v=2"></script>
-   <script src="../js/libs/translationsEvents.min.js?v=2" defer></script>
+   <script src="../js/libs/contentStrip.min.js" defer></script>
+   <script src="../js/libs/translationsEvents.min.js?v=3" defer></script>
 </head>
-<body class="events-only">
-   <div class="logo-strip" id="eventsCarousel" role="region" aria-label="As seen on">
+<body class="strip-only events-only">
+   <div class="content-strip logo-strip" id="eventsCarousel" role="region" aria-label="As seen on">
    <button type="button" data-title-translation="previous" aria-controls="seenTrack" hidden>
-      ‹
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M16 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg>
    </button>
-   <div class="strip-track" id="seenTrack"></div>
+   <div class="strip-track logo-track" id="seenTrack"></div>
    <button type="button" data-title-translation="next" aria-controls="seenTrack" hidden>
-      ›
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M8 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg>
    </button>
 </div>
 </body>

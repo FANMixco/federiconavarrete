@@ -809,21 +809,13 @@ a#aBooksModal {
     filter: invert(1);
 }
 
-#booksIframe {
-    width: 100%;
-    border: 0;
-    height: 250px;
-}
+
 
 #icon-skills {
     filter: invert(100%) !important;
 }
 
-#legendsIframe {
-    width: 100%;
-    border: 0;
-    height: 330px;
-}
+
 
 .carousel-control-prev-video {
     left: 0 !important;
