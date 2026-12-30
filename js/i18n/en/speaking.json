@@ -2,11 +2,11 @@
   "portfolio": "Federico Navarrete",
   "language": "Language",
   "title": "Speaking & Events",
-  "intro": "Federico Navarrete speaks about software development, cloud cost management, and Salvadoran literature and cultural exchange. Browse his documented engagements and public appearances.",
+  "intro": "Federico Navarrete speaks about AI, software development, cloud costs, careers in Europe and Salvadoran literature.",
   "browse": "Browse events",
   "invite": "Book a 15-minute chat",
   "topics": "Speaking topics",
-  "topicSoftware": "No-code and software development",
+  "topicSoftware": "AI and software development",
   "topicCloud": "FinOps and cloud cost management",
   "topicCulture": "Salvadoran folklore and cultural exchange",
   "featured": "Selected speaking engagements",
@@ -28,7 +28,9 @@
     "literature": "Literature & Culture",
     "public-speaking": "Public Speaking & Leadership",
     "media": "Media & Interviews",
-    "other": "Other Appearances"
+    "other": "Other Appearances",
+    "career": "Careers",
+    "education": "Education"
   },
   "roles": {
     "speaker": "Speaker",
@@ -41,5 +43,10 @@
     "subject": "Featured subject",
     "author": "Featured author",
     "organizer": "Organizer"
-  }
+  },
+  "topicCareer": "Careers in Europe",
+  "scope": "Show",
+  "speakingOnly": "Speaking engagements",
+  "allEvents": "All appearances",
+  "slides": "View slides"
 }

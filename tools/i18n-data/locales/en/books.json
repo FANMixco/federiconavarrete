@@ -1,0 +1,69 @@
+{
+	"booksList": [
+		{
+			"id": "hp",
+			"title": "Harry Potter and the Order of the Phoenix"
+		},
+		{
+			"id": "mybook1",
+			"title": "Timeless Stories of El Salvador",
+			"isActive": true
+		},
+		{
+			"id": "wf",
+			"title": "How to Win Friends and Influence People"
+		},
+		{
+			"id": "principles",
+			"title": "Principles for Dealing with the Changing World Order: Why Nations Succeed and Fail"
+		},
+		{
+			"id": "ai",
+			"title": "AI Superpowers: China, Silicon Valley, and the New World Order"
+		},
+		{
+			"id": "moves",
+			"title": "Your Next Five Moves"
+		},
+		{
+			"id": "worry",
+			"title": "How to Stop Worrying and Start Living"
+		},
+		{
+			"id": "warming",
+			"title": "How to Avoid a Climate Disaster"
+		},
+		{
+			"id": "linkedin",
+			"title": "Personal Branding with LinkedIn: The Think Natalia Method"
+		},
+		{
+			"id": "coach",
+			"title": "Trillion Dollar Coach"
+		},
+		{
+			"id": "targeted",
+			"title": "Targeted: The Cambridge Analytica Whistleblower's Inside Story of How Big Data, Trump, and Facebook Broke Democracy and How It Can Happen Again"
+		},
+		{
+			"id": "blood",
+			"title": "Bad Blood: Secrets and Lies in a Silicon Valley Startup"
+		},
+		{
+			"id": "impossible",
+			"title": "The 25 Laws for Doing The Impossible"
+		},
+		{
+			"id": "arch",
+			"title": "Software Architecture for Developers"
+		},
+		{
+			"id": "sm",
+			"title": "User Story Mapping: Discover the Whole Story, Build the Right Product"
+		},
+		{
+			"id": "monk",
+			"title": "The Monk Who Sold His Ferrari"
+		}
+	]
+}

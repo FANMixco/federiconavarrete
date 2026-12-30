@@ -1,101 +1,117 @@
 {
-  "booksList": [
-    {
-      "title": "Harry Potter et l’Ordre du Phénix",
-      "img": "fr/HP",
-      "author": "J.K. Rowling",
-      "link": "a.co/d/0cbC9LcR"
-    },
-    {
-      "title": "Légendes Éternelles d’El Salvador",
-      "img": "fr/mybook1",
-      "author": "Federico Navarrete",
-      "link": "a.co/d/7EyHZZm",
-      "isActive": true
-    },
-    {
-      "title": "Comment se faire des amis",
-      "img": "fr/WF",
-      "author": "Dale Carnegie",
-      "link": "a.co/d/08q1JPpf"
-    },
-    {
-      "title": "L’ordre mondial en mutation",
-      "img": "fr/principles",
-      "author": "Ray Dalio",
-      "link": "a.co/d/0hovifLT"
-    },
-    {
-      "title": "I.A. La Plus Grande Mutation de l’Histoire",
-      "img": "fr/ai",
-      "author": "Kai-Fu Lee",
-      "link": "a.co/d/0fTxiyaO"
-    },
-    {
-      "title": "Cinq coups d’avance",
-      "img": "fr/moves",
-      "author": "Patrick Bet-David",
-      "link": "a.co/d/0iszgM0d"
-    },
-    {
-      "title": "Triomphez de vos soucis : vivez que diable !",
-      "img": "fr/worry",
-      "author": "Dale Carnegie",
-      "link": "a.co/d/08Xclrst"
-    },
-    {
-      "title": "Climat : comment éviter un désastre",
-      "img": "fr/warming",
-      "author": "Bill Gates",
-      "link": "a.co/d/04pRp9gz"
-    },
-    {
-      "title": "Personal Branding with LinkedIn: The Think Natalia Method",
-      "img": "en/linkedin",
-      "author": "Natalia Wiechowski",
-      "link": "a.co/d/8nNePF0"
-    },
-    {
-      "title": "Bill Campbell : le trillion dollar coach",
-      "img": "fr/coach",
-      "author": "Alan Eagle, Eric Schmidt, Jonathan Rosenberg",
-      "link": "a.co/d/0gheMnGO"
-    },
-    {
-      "title": "L’affaire Cambridge Analytica",
-      "img": "fr/targeted",
-      "author": "Brittany Kaiser",
-      "link": "a.co/d/09xrFHix"
-    },
-    {
-      "title": "Bad Blood",
-      "img": "fr/blood",
-      "author": "John Carreyrou",
-      "link": "amzn.eu/d/04e0wHx4"
-    },
-    {
-      "title": "The 25 Laws for Doing The Impossible",
-      "img": "en/impossible",
-      "author": "Patrick Bet-David",
-      "link": "a.co/d/djGl5qn"
-    },
-    {
-      "title": "Software Architecture for Developers",
-      "img": "en/arch",
-      "author": "Simon Brown",
-      "link": "bit.ly/3I29FjM"
-    },
-    {
-      "title": "User Story Mapping",
-      "img": "en/sm",
-      "author": "Jeff Patton",
-      "link": "a.co/d/iZOj4V1"
-    },
-    {
-      "title": "Le moine qui vendit sa Ferrari",
-      "img": "fr/monk",
-      "author": "Robin Sharma",
-      "link": "amzn.eu/d/04CEnkBa"
-    }
-  ]
+	"booksList": [
+		{
+			"id": "hp",
+			"title": "Harry Potter et l’Ordre du Phénix",
+			"img": "fr/HP",
+			"author": "J.K. Rowling",
+			"link": "a.co/d/0cbC9LcR"
+		},
+		{
+			"id": "mybook1",
+			"title": "Légendes Éternelles d’El Salvador",
+			"img": "fr/mybook1",
+			"author": "Federico Navarrete",
+			"link": "a.co/d/7EyHZZm",
+			"isActive": true
+		},
+		{
+			"id": "wf",
+			"title": "Comment se faire des amis",
+			"img": "fr/WF",
+			"author": "Dale Carnegie",
+			"link": "a.co/d/08q1JPpf"
+		},
+		{
+			"id": "principles",
+			"title": "L’ordre mondial en mutation",
+			"img": "fr/principles",
+			"author": "Ray Dalio",
+			"link": "a.co/d/0hovifLT"
+		},
+		{
+			"id": "ai",
+			"title": "I.A. La Plus Grande Mutation de l’Histoire",
+			"img": "fr/ai",
+			"author": "Kai-Fu Lee",
+			"link": "a.co/d/0fTxiyaO"
+		},
+		{
+			"id": "moves",
+			"title": "Cinq coups d’avance",
+			"img": "fr/moves",
+			"author": "Patrick Bet-David",
+			"link": "a.co/d/0iszgM0d"
+		},
+		{
+			"id": "worry",
+			"title": "Triomphez de vos soucis : vivez que diable !",
+			"img": "fr/worry",
+			"author": "Dale Carnegie",
+			"link": "a.co/d/08Xclrst"
+		},
+		{
+			"id": "warming",
+			"title": "Climat : comment éviter un désastre",
+			"img": "fr/warming",
+			"author": "Bill Gates",
+			"link": "a.co/d/04pRp9gz"
+		},
+		{
+			"id": "linkedin",
+			"title": "Personal Branding with LinkedIn: The Think Natalia Method",
+			"img": "en/linkedin",
+			"author": "Natalia Wiechowski",
+			"link": "a.co/d/8nNePF0"
+		},
+		{
+			"id": "coach",
+			"title": "Bill Campbell : le trillion dollar coach",
+			"img": "fr/coach",
+			"author": "Alan Eagle, Eric Schmidt, Jonathan Rosenberg",
+			"link": "a.co/d/0gheMnGO"
+		},
+		{
+			"id": "targeted",
+			"title": "L’affaire Cambridge Analytica",
+			"img": "fr/targeted",
+			"author": "Brittany Kaiser",
+			"link": "a.co/d/09xrFHix"
+		},
+		{
+			"id": "blood",
+			"title": "Bad Blood",
+			"img": "fr/blood",
+			"author": "John Carreyrou",
+			"link": "amzn.eu/d/04e0wHx4"
+		},
+		{
+			"id": "impossible",
+			"title": "The 25 Laws for Doing The Impossible",
+			"img": "en/impossible",
+			"author": "Patrick Bet-David",
+			"link": "a.co/d/djGl5qn"
+		},
+		{
+			"id": "arch",
+			"title": "Software Architecture for Developers",
+			"img": "en/arch",
+			"author": "Simon Brown",
+			"link": "bit.ly/3I29FjM"
+		},
+		{
+			"id": "sm",
+			"title": "User Story Mapping",
+			"img": "en/sm",
+			"author": "Jeff Patton",
+			"link": "a.co/d/iZOj4V1"
+		},
+		{
+			"id": "monk",
+			"title": "Le moine qui vendit sa Ferrari",
+			"img": "fr/monk",
+			"author": "Robin Sharma",
+			"link": "amzn.eu/d/04CEnkBa"
+		}
+	]
 }

@@ -2,11 +2,11 @@
   "portfolio": "Federico Navarrete",
   "language": "语言",
   "title": "演讲与活动",
-  "intro": "Federico Navarrete 的演讲涉及软件开发、云成本管理、萨尔瓦多文学与文化交流。这里汇集了有据可查的演讲和公开活动。",
+  "intro": "Federico Navarrete 的演讲主题涵盖人工智能、软件开发、云成本、在欧洲的职业发展和萨尔瓦多文学。",
   "browse": "浏览活动",
   "invite": "预约 15 分钟交流",
   "topics": "演讲主题",
-  "topicSoftware": "无代码与软件开发",
+  "topicSoftware": "人工智能与软件开发",
   "topicCloud": "FinOps 与云成本管理",
   "topicCulture": "萨尔瓦多民间传说与文化交流",
   "featured": "精选演讲",
@@ -28,7 +28,9 @@
     "literature": "文学与文化",
     "public-speaking": "公众演讲与领导力",
     "media": "媒体与访谈",
-    "other": "其他活动"
+    "other": "其他活动",
+    "career": "职业发展",
+    "education": "教育"
   },
   "roles": {
     "speaker": "演讲者",
@@ -41,5 +43,10 @@
     "subject": "报道对象",
     "author": "受关注的作者",
     "organizer": "组织者"
-  }
+  },
+  "topicCareer": "在欧洲发展职业生涯",
+  "scope": "显示",
+  "speakingOnly": "演讲与工作坊",
+  "allEvents": "所有公开活动",
+  "slides": "查看幻灯片"
 }

@@ -1,55 +1,65 @@
 {
 	"legendsList": [
 		{
+			"id": "cadejo",
 			"title": "The Good and The Bad Cadejo",
 			"img": "cadejo",
-			"link": "https://federicostories.blogspot.com/2017/10/the-good-and-bad-cadejo.html",
+			"link": "federicostories.blogspot.com/2017/10/the-good-and-bad-cadejo.html",
 			"isActive": true
 		},
 		{
+			"id": "guirola",
 			"title": "The Guirola Family",
 			"img": "guirola",
-			"link": "https://federicostories.blogspot.com/2018/04/the-guirolas-family.html"
+			"link": "federicostories.blogspot.com/2018/04/the-guirolas-family.html"
 		},
 		{
+			"id": "mulus",
 			"title": "The Mulus",
 			"img": "mulus",
-			"link": "https://federicostories.blogspot.com/2020/10/the-mulus.html"
+			"link": "federicostories.blogspot.com/2020/10/the-mulus.html"
 		},
 		{
+			"id": "arbolario",
 			"title": "The Arbolarios",
 			"img": "arbolario",
-			"link": "https://federicostories.blogspot.com/2020/01/the-arbolarios.html"
+			"link": "federicostories.blogspot.com/2020/01/the-arbolarios.html"
 		},
 		{
+			"id": "knight",
 			"title": "The Black Knight",
 			"img": "knight",
-			"link": "https://federicostories.blogspot.com/2017/10/the-dark-knight.html"
+			"link": "federicostories.blogspot.com/2017/10/the-dark-knight.html"
 		},
 		{
+			"id": "wagon",
 			"title": "The Squeaky Wagon",
 			"img": "wagon",
-			"link": "https://federicostories.blogspot.com/2018/02/the-squeaky-wagon.html"
+			"link": "federicostories.blogspot.com/2018/02/the-squeaky-wagon.html"
 		},
 		{
+			"id": "cuyancua",
 			"title": "The Cuyancua",
 			"img": "cuyancua",
-			"link": "https://federicostories.blogspot.com/2017/11/the-cuyancua.html"
+			"link": "federicostories.blogspot.com/2017/11/the-cuyancua.html"
 		},
 		{
+			"id": "siguanaba",
 			"title": "The Siguanaba’s hammock",
 			"img": "siguanaba",
-			"link": "https://federicostories.blogspot.com/2020/04/the-hammock-of-siguanaba.html"
+			"link": "federicostories.blogspot.com/2020/04/the-hammock-of-siguanaba.html"
 		},
 		{
+			"id": "chasca",
 			"title": "Chasca “The virgin of the water”",
 			"img": "chasca",
-			"link": "https://federicostories.blogspot.com/2017/12/chasca-virgin-of-water.html"
+			"link": "federicostories.blogspot.com/2017/12/chasca-virgin-of-water.html"
 		},
 		{
+			"id": "treasure",
 			"title": "The Pirate Treasures of Meanguera Island",
 			"img": "treasure",
-			"link": "https://federicostories.blogspot.com/2020/08/pirate-treasures-of-meanguera-island.html"
+			"link": "federicostories.blogspot.com/2020/08/pirate-treasures-of-meanguera-island.html"
 		}
 	]
 }

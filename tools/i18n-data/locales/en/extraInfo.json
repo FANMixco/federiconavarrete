@@ -1,0 +1,597 @@
+{
+	"articlesList": {
+		"articles": [
+			{
+				"title": "Can you make your website green 🌳♻🌳?",
+				"recordId": "article-1"
+			},
+			{
+				"title": "Is there any RPA platform for Android/iOS? 🤔",
+				"recordId": "article-2"
+			}
+		],
+		"moreArticles": [
+			{
+				"title": "Why I Believe Leverage Is More Important Than Ever",
+				"recordId": "post-1"
+			},
+			{
+				"title": "Why I Always Think in Systems and Incentives: My Two Cents",
+				"recordId": "post-2"
+			},
+			{
+				"title": "Two Brains, One Vision: How ChatGPT Helped Me Level Up My Work",
+				"recordId": "post-3"
+			},
+			{
+				"title": "The Future of Software Development: Citizen Developers",
+				"recordId": "post-4"
+			},
+			{
+				"title": "Can ChatGPT Be Your Copilot and XP Partner?",
+				"recordId": "post-5"
+			},
+			{
+				"title": "Automation Is Here to Stay Post-COVID-19",
+				"recordId": "post-6"
+			},
+			{
+				"title": "7 Tips for Successful RPAs",
+				"recordId": "post-7"
+			},
+			{
+				"title": "The Four Faces of Automation in Industry 4.0",
+				"recordId": "post-8"
+			},
+			{
+				"title": "Low-Code Platforms: The Next Big Thing?",
+				"recordId": "post-9"
+			},
+			{
+				"title": "Should You Learn Programming?",
+				"recordId": "post-10"
+			},
+			{
+				"title": "The Good, the Bad and the Ugly of Robotic Process Automation",
+				"recordId": "post-11"
+			},
+			{
+				"title": "Automation and the Future Workforce",
+				"recordId": "post-12"
+			},
+			{
+				"title": "How to connect to EFS via CloudShell",
+				"recordId": "post-13"
+			},
+			{
+				"title": "How to create an ECS Service with more than one Target Group",
+				"recordId": "post-14"
+			},
+			{
+				"title": "How to schedule RDS instances (start/stop) easily",
+				"recordId": "post-15"
+			},
+			{
+				"title": "How to connect your SQL Server RDS to your Self Managed Active Directories (Windows Authentication)",
+				"recordId": "post-16"
+			},
+			{
+				"title": "How to fix the Cloudwatch log stream: ResourceNotFoundException error from ECS",
+				"recordId": "post-17"
+			},
+			{
+				"title": "Is Xamarin Dead?",
+				"recordId": "post-18"
+			},
+			{
+				"title": "How to add Google Translate to your website",
+				"recordId": "post-19"
+			},
+			{
+				"title": "How to Update EventBridge Schedules with Lambdas",
+				"recordId": "post-20"
+			},
+			{
+				"title": "From WebView to WebView2 in UWP",
+				"recordId": "post-21"
+			},
+			{
+				"title": "How to disable printing on a website",
+				"recordId": "post-22"
+			},
+			{
+				"title": "How to access EFS folders from the Windows File Explorer using WSL2",
+				"recordId": "post-23"
+			},
+			{
+				"title": "How to run Docker commands in CMD/PowerShell powered by Docker running in WSL2",
+				"recordId": "post-24"
+			},
+			{
+				"title": "How to create multilingual static pages without frameworks",
+				"recordId": "post-25"
+			},
+			{
+				"title": "How to Automatically Generate Tokens for CodeArtifact (Maven) in Windows",
+				"recordId": "post-26"
+			},
+			{
+				"title": "How to update ECS Tasks Revisions with AWS CLI",
+				"recordId": "post-27"
+			},
+			{
+				"title": "How to schedule EC2 instances managed by Auto Scaling Groups (start/stop)",
+				"recordId": "post-28"
+			},
+			{
+				"title": "Tutorial for using Xamarin.Google.UserMessagingPlatform (GDPR) for Google AdMob (Android only)",
+				"recordId": "post-29"
+			},
+			{
+				"title": "How to Create Docker Images in Windows without Docker Desktop using WSL2",
+				"recordId": "post-30"
+			},
+			{
+				"title": "How to create a tabbed dialog in .NET for Android or Xamarin.Android",
+				"recordId": "post-31"
+			},
+			{
+				"title": "How to schedule EC2 instances easily (start/stop)",
+				"recordId": "post-32"
+			},
+			{
+				"title": "Bootstrap 5 horizontal scrolling tabs",
+				"recordId": "post-33"
+			},
+			{
+				"title": "Create a Nexus Repository with Windows Containers",
+				"recordId": "post-34"
+			},
+			{
+				"title": "How to sync EFS and S3 every 5 min in AWS",
+				"recordId": "post-35"
+			},
+			{
+				"title": "How to schedule ECS Services in AWS easily (start/stop)",
+				"recordId": "post-36"
+			},
+			{
+				"title": "How to create a simple Floating Button with Xamarin.Forms/MAUI",
+				"recordId": "post-37"
+			},
+			{
+				"title": "How to connect easily to a private Amazon RDS without EC2 instances",
+				"recordId": "post-38"
+			},
+			{
+				"title": "How to build painless multi-language apps with Angular and ngx-translate",
+				"recordId": "post-39"
+			},
+			{
+				"title": "What is your experience as a freelancer developer with TDD/ATDD/BDD and CI/CD? When do you use them? How often do you use them?",
+				"recordId": "post-40"
+			},
+			{
+				"title": "How to use Bootstrap Modals in Angular in separate components",
+				"recordId": "post-41"
+			},
+			{
+				"title": "Transfer Data between Siblings Components in Angular with RxJS",
+				"recordId": "post-42"
+			},
+			{
+				"title": "Sales and IT!",
+				"recordId": "post-43"
+			},
+			{
+				"title": "Programming fatigue. How it feels to learn to code in 2019/2022",
+				"recordId": "post-44"
+			},
+			{
+				"title": "Floating Action Menu with .NET for Android or Xamarin Android",
+				"recordId": "post-45"
+			},
+			{
+				"title": "Fresh Tabs in .NET for Android or Xamarin.Android!",
+				"recordId": "post-46"
+			},
+			{
+				"title": "Floating Material Search View with .NET for Android or Xamarin.Android",
+				"recordId": "post-47"
+			},
+			{
+				"title": "How to Create a Splash Screen in 3 Steps in .NET for Android or Xamarin.Android",
+				"recordId": "post-48"
+			},
+			{
+				"title": "Automation and the Future of Work: 7 Years Later",
+				"recordId": "post-49"
+			}
+		]
+	},
+	"awardsList": [
+		{
+			"id": "eu-ai",
+			"title": "Honorary Award for Best AI Solutions PM with Drupal Canvas, European Commission, 2026"
+		},
+		{
+			"id": "citythons",
+			"title": "1<sup>st</sup> Place in Citythons 2021, Eindhoven and Hamburg Editions. Sponsored by the EU"
+		},
+		{
+			"id": "samsung",
+			"title": "Samsung Top Developer Award 2021 with Social Component"
+		},
+		{
+			"id": "dtm",
+			"title": "Distinguished Toastmaster (DTM) by Toastmasters International in 2020"
+		},
+		{
+			"id": "distinguished-area",
+			"title": "President's Distinguished Area by Toastmasters International 2019"
+		},
+		{
+			"id": "cisco",
+			"title": "1<sup>st</sup> place Cisco Switch Up Challenge 2016, “The Internet of Everything”"
+		},
+		{
+			"id": "nasa",
+			"title": "Top 5 of The Most Inspiring Projects of NASA SpaceApps Challenge 2014"
+		},
+		{
+			"id": "oxford",
+			"title": "Winner of the 7<sup>th</sup> Oxford Debate: Is the future of BPO/BPM bright or doomed? by Infosys Poland"
+		},
+		{
+			"id": "imagine-cup",
+			"title": "Top 5 in the Imagine Cup of Poland 2016 in the category World Citizenship by Microsoft Poland"
+		},
+		{
+			"id": "diversity",
+			"title": "Diversity in Leadership Hackathon Winner by Chappuis Halder & Co."
+		},
+		{
+			"id": "tic",
+			"title": "TIC Award El Salvador 2011 (1<sup>st</sup> Place) by YABT &amp; OEA"
+		}
+	],
+	"newsArticlesList": {
+		"articles": [
+			{
+				"title": "Professionals support on the road to success in Lodz (Pages 22 & 23)",
+				"recordId": "news-1"
+			},
+			{
+				"title": "Two Salvadorans stand out in a NASA contest (in Spanish)",
+				"recordId": "news-2"
+			},
+			{
+				"title": "1<sup>st</sup> Salvadoran that participated in the Prestigious Book Fair of Madrid (in Spanish)",
+				"recordId": "news-3"
+			},
+			{
+				"title": "The magical storyteller of Cuscatlán (in Spanish)",
+				"recordId": "news-4"
+			},
+			{
+				"title": "Salvadorans succeed in Poland by developing technology (in Spanish)",
+				"recordId": "news-5"
+			},
+			{
+				"title": "Smart T-shirt for cyclists will increase driving safety [VIDEO] (in Polish)",
+				"recordId": "news-6"
+			},
+			{
+				"title": "This Salvadoran writer was at the Madrid Book Fair (in Spanish)",
+				"recordId": "news-7"
+			},
+			{
+				"title": "Salvadoran literature on display in Morocco (in Spanish)",
+				"recordId": "news-8"
+			},
+			{
+				"title": "Salvadoran literature takes center stage at an international book fair in Morocco (in Spanish)",
+				"recordId": "news-9"
+			},
+			{
+				"title": "Timeless Stories of El Salvador in the Instituto Cervantes New Delhi (in Spanish)",
+				"recordId": "news-10"
+			},
+			{
+				"title": "The Embassy of El Salvador in Türkiye Promotes a National Author at an Ibero-American Literature Event (in Spanish)",
+				"recordId": "news-11"
+			},
+			{
+				"title": "The Consulate General of El Salvador in Spain is promoting the participation of a Salvadoran writer at the Madrid Book Fair (in Spanish)",
+				"recordId": "news-12"
+			},
+			{
+				"title": "Embassy of El Salvador in Austria supports the work of the Salvadoran writer at the Book Fair in Vienna, Buch Wien (in Spanish)",
+				"recordId": "news-13"
+			},
+			{
+				"title": "Book on Salvadoran mythology causes a sensation in Germany (in Spanish)",
+				"recordId": "news-14"
+			},
+			{
+				"title": "The Embassy of El Salvador in Germany presented the book “Timeless Stories of El Salvador” by Federico Navarrete (in Spanish)",
+				"recordId": "news-15"
+			},
+			{
+				"title": "November is the month dedicated to Salvadorans living abroad (in Spanish)",
+				"recordId": "news-16"
+			}
+		]
+	},
+	"organizedEvents": {
+		"events": [
+			{
+				"title": "Łódźarts - Toastmasters Conference - 2019, Division A, District 108",
+				"recordId": "event-1"
+			}
+		]
+	},
+	"personalProjects": [
+		{
+			"id": "mayan-route",
+			"title": "The Mayan Route",
+			"timeFrame": "2013 - now",
+			"isActive": true
+		},
+		{
+			"id": "toastmasters-timer",
+			"title": "Toastmasters Timer",
+			"timeFrame": "2018 - now",
+			"isActive": false
+		},
+		{
+			"id": "gravity-now",
+			"title": "Gravity Now!",
+			"timeFrame": "2014 - now",
+			"isActive": false
+		}
+	],
+	"presentationsVideos": {
+		"presentations": [
+			{
+				"title": "<a class='text-material-link-dark' href='https://bit.ly/4coX5ud' rel='noreferrer' target='_blank'>Winning Team | Team Greenhoven | Challenge 3 – Make the city healthy - Citython Eindhoven 2021</a>",
+				"recordId": "talk-1"
+			},
+			{
+				"title": "Moments of Truth with Dr Natalia Wiechowski",
+				"recordId": "talk-2"
+			},
+			{
+				"title": "The Missing Variable",
+				"recordId": "talk-3"
+			}
+		]
+	},
+	"youtubeTrainings": {
+		"presentations": [
+			{
+				"title": "Let's Automate Your Job Applications with #Codex",
+				"recordId": "training-1"
+			},
+			{
+				"title": "Let's Create Amazing Presentations with Prezi Video",
+				"recordId": "training-2"
+			},
+			{
+				"title": "It's time to Level Up ⏫ Your LinkedIn Profile!",
+				"recordId": "training-3"
+			}
+		]
+	},
+	"presentationsLinks": {
+		"presentations": [
+			{
+				"title": "The Ultimate Elevator Pitch",
+				"recordId": "slides-1"
+			},
+			{
+				"title": "Are robots your friends?",
+				"recordId": "slides-2"
+			}
+		]
+	},
+	"reviewsList": {
+		"reviews": [
+			{
+				"name": "Dr. Natalia Wiechowski",
+				"review": "Frederico is a wonderful human being I had the pleasure to meet at #DES2019 in Madrid. We also recorded an interview about my Toastmasters journey for his TM club/region. Frederico also is an awesome interviewer. He was well prepared, is a good listener and created a wonderful video out of our conversation. Furthermore, Frederico seems to be a person that truly cares, that wants to add value and make a difference. Keep up the great work and thank you for your time!",
+				"title": "LinkedIn🦄|Personal Branding Pro|Edutainer: Helping Coachsultants to grow their bizz through ORGANIC LinkedIn marketing",
+				"isPDF": false,
+				"isActive": true,
+				"recordId": "review-1"
+			},
+			{
+				"name": "Gabriela Roivainen",
+				"review": "I know Federico Navarrete from Toastmasters International … In this organization, Federico had the role of Area Director being in charge of organizing, training and motivated more than 100 members in Poland …",
+				"title": "Program Quality Director 2018/2019 at <a target='_blank' class='text-material-link' rel='noreferrer' href='https://www.toastmasters.org' class='text-dark'>Toastmasters International</a>, <a class='text-material-link' target='_blank' rel='noreferrer' href='https://toastmastersd108.org' class='text-dark'>District 108</a>",
+				"isPDF": true,
+				"pdfLocation": "testimonials/references.pdf",
+				"isActive": false,
+				"recordId": "review-2"
+			},
+			{
+				"name": "Edgar Regalado",
+				"review": "I've known Federico for about 20 years so I speak from actual experience when I say that he's trustworthy, responsible, intelligent and loyal to his principles. Federico and I were classmates during school and college. During this time I developed a strong friendship relationship with him. My close association to him made me witness his stupendous growth as a person and as a professional. He's the most agile developer I've ever known. He creates clean, maintainable code in half the time of his peers. This is a consequence of his highly analytical personality and strong passion for computer science.<br /><br />On the other hand, Federico has been working hard to develop his interpersonal skills. To do so, he participated in various communities that require him to take a leadership role, such as Microsoft Student Partners and Toastmasters. In the latter, Federico gained confidence and developed the art of public speaking.<br /><br />There's no doubt that Federico is a person of integrity, with a well-balanced set of technical and interpersonal skills. For all of this, it is my pleasure to recommend Federico.",
+				"title": "Senior Java Developer at Deutsche Börse, Germany",
+				"isPDF": false,
+				"isActive": false,
+				"recordId": "review-3"
+			}
+		]
+	},
+	"servicesList": {
+		"services": [
+			[
+				{
+					"title": "IT Consultancy",
+					"link": "form.jotform.com/202595846674065",
+					"icon": "laptop-code-solid"
+				},
+				{
+					"title": "Keynote Speeches",
+					"link": "www.cognitoforms.com/f/hkz0rsUoNkGpGQYpoPHBzg/5",
+					"icon": "speaker"
+				}
+			],
+			[
+				{
+					"title": "Elevator Pitching and Storytelling Trainings",
+					"link": "www.cognitoforms.com/f/hkz0rsUoNkGpGQYpoPHBzg/6",
+					"icon": "chalkboard-teacher-solid"
+				}
+			]
+		]
+	},
+	"socialBasicList": {
+		"socialMedia": [
+			{
+				"title": "LinkedIn",
+				"id": "",
+				"isIcon": false,
+				"recordId": "social-1"
+			},
+			{
+				"title": "YouTube Channel",
+				"id": "uTubeLink",
+				"isIcon": false,
+				"recordId": "social-2"
+			},
+			{
+				"title": "My Portfolio",
+				"id": "",
+				"isIcon": false,
+				"recordId": "social-3"
+			},
+			{
+				"title": "Meet Me (15”)",
+				"id": "",
+				"isIcon": false,
+				"recordId": "social-4"
+			}
+		]
+	},
+	"socialOthersList": {
+		"socialMedia": [
+			{
+				"title": "TikTok",
+				"id": "",
+				"isIcon": false,
+				"recordId": "channel-1"
+			},
+			{
+				"title": "Sharing Your Stories",
+				"isIcon": false,
+				"recordId": "channel-2"
+			},
+			{
+				"title": "Amazon",
+				"isIcon": false,
+				"recordId": "channel-3"
+			},
+			{
+				"title": "Cyber Prophets",
+				"isIcon": false,
+				"recordId": "channel-4"
+			},
+			{
+				"title": "X",
+				"isIcon": false,
+				"recordId": "channel-5"
+			},
+			{
+				"title": "Federico Stories",
+				"isIcon": false,
+				"recordId": "channel-6"
+			},
+			{
+				"title": "Goodreads",
+				"isIcon": false,
+				"recordId": "channel-7"
+			},
+			{
+				"title": "GitHub",
+				"isIcon": false,
+				"recordId": "channel-8"
+			},
+			{
+				"title": "Instagram",
+				"isIcon": false,
+				"recordId": "channel-9"
+			},
+			{
+				"title": "Quora",
+				"isIcon": false,
+				"recordId": "channel-10"
+			},
+			{
+				"title": "StackOverflow",
+				"isIcon": false,
+				"recordId": "channel-11"
+			},
+			{
+				"title": "Dev Community",
+				"isIcon": false,
+				"recordId": "channel-12"
+			},
+			{
+				"title": "Facebook",
+				"id": "",
+				"isIcon": false,
+				"recordId": "channel-13"
+			}
+		]
+	},
+	"softSkills": {
+		"main": [
+			"Leadership",
+			"Storytelling & Elevator pitching",
+			"IT consultancy & strategy",
+			"Emerging technologies research",
+			"Project management",
+			"Mentoring & Coaching"
+		],
+		"more": [
+			"Presentation design",
+			"Employee training",
+			"Team building",
+			"Gathering requirements",
+			"Innovative planning",
+			"Business analysis",
+			"Organizing events",
+			"Creative writing",
+			"Cultural intelligence"
+		]
+	},
+	"techSkills": {
+		"main": [
+			"Cloud Architecture (AWS) &amp; FinOps",
+			"Green Web & Mobile Dev",
+			"Android & MAUI",
+			"Angular 20+",
+			"Open AI API / ChatGPT",
+			"C# & .NET Core",
+			"Agile - Scrum",
+			"CICD — Azure DevOps",
+			"<a href='https://rpa-practices.federiconavarrete.com' target='_blank' class='text-warning' rel='noreferrer'>RPA</a> — UiPath &amp; Automation Anywhere"
+		],
+		"more": [
+			"Azure (PaaS & IaaS)",
+			"Visual Studio & Code",
+			"SQL Server & SQLite",
+			"Google Analytics &amp; Maps API",
+			"ASP MVC",
+			"Entity Framework",
+			"PWA / HTML5 / CSS3 / JS",
+			"UI & UX",
+			"ITSM — ITIL v4",
+			"ATDD",
+			"RESTful Web Services",
+			"Versioning — Git"
+		]
+	}
+}

@@ -16,16 +16,19 @@
 	},
 	"booksStories": [
 		{
+			"id": "volume-1",
 			"title": "Historias Eternas de El Salvador V1",
 			"link": "books2read.com/heternas-v1",
 			"image": "book_es_medium"
 		},
 		{
+			"id": "volume-2",
 			"title": "Historias Eternas de El Salvador V2",
 			"link": "books2read.com/heternas-v2",
 			"image": "second_es_medium"
 		},
 		{
+			"id": "spanish-mirrors",
 			"title": "Historias Eternas de El Salvador: Espejos Españoles",
 			"link": "books2read.com/heternas-espejos",
 			"image": "mirrors_es_medium",

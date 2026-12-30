@@ -33,7 +33,6 @@ const el = {
     addLanguage: document.getElementById("addLanguage"),
     newFile: document.getElementById("newFile"),
     addFile: document.getElementById("addFile"),
-    pickFirst: document.getElementById("pickFirst"),
     searchInput: document.getElementById("searchInput"),
     searchAllFiles: document.getElementById("searchAllFiles"),
     searchResults: document.getElementById("searchResults"),
@@ -58,7 +57,12 @@ async function api(url, options = {}) {
     return data;
 }
 
+function fileUrl(language, file) {
+    return file === engagementFile ? "/api/engagements" : "/api/json/" + encodeURIComponent(language) + "/" + encodeURIComponent(file);
+}
+
 function selectedPath() {
+    if (state.file === engagementFile) return "js/data/" + engagementFile;
     return state.language && state.file ? "js/i18n/" + state.language + "/" + state.file : "";
 }
 
@@ -112,8 +116,9 @@ function moveArrayItem(arrayPath, fromIndex, toIndex) {
     renderForm();
 }
 
-function markDirty() {
-    state.dirty = true;
+function markDirty(input) {
+    editorHistory.record(input);
+    state.dirty = editorHistory.dirty();
     renderSelection();
 }
 
@@ -126,8 +131,8 @@ function dataToJson() {
     return state.data;
 }
 
-function addObjectField(path) {
-    const key = prompt("Field name");
+async function addObjectField(path) {
+    const key = await askEditor("Add field", "Choose a unique field name.", "Add field", true);
     if (!key) {
         return;
     }
@@ -142,7 +147,7 @@ function addObjectField(path) {
         return;
     }
 
-    target[key] = "";
+    Object.defineProperty(target, key, { value: "", writable: true, enumerable: true, configurable: true });
     markDirty();
     renderForm();
 }
@@ -167,56 +172,37 @@ function emptyFromSample(value) {
     return "";
 }
 
-function cloneMissingStructure(source, target) {
-    if (Array.isArray(source)) {
-        const output = Array.isArray(target) ? target.slice() : [];
-        let changed = !Array.isArray(target);
-
-        source.forEach((sourceItem, index) => {
-            if (index >= output.length) {
-                output.push(emptyFromSample(sourceItem));
-                changed = true;
-                return;
-            }
-
-            const merged = cloneMissingStructure(sourceItem, output[index]);
-            output[index] = merged.value;
-            changed = changed || merged.changed;
-        });
-
-        return { changed, value: output };
-    }
-
-    if (isObject(source)) {
-        const output = isObject(target) ? { ...target } : {};
-        let changed = !isObject(target);
-
-        Object.entries(source).forEach(([key, sourceValue]) => {
-            if (!Object.prototype.hasOwnProperty.call(output, key)) {
-                output[key] = emptyFromSample(sourceValue);
-                changed = true;
-                return;
-            }
-
-            const merged = cloneMissingStructure(sourceValue, output[key]);
-            output[key] = merged.value;
-            changed = changed || merged.changed;
-        });
-
-        return { changed, value: output };
-    }
-
-    return { changed: false, value: target };
-}
-
-function addArrayItem(path) {
+async function addArrayItem(path, duplicate = null) {
     const target = getAtPath(path);
     if (!Array.isArray(target)) {
         return;
     }
 
     const sample = target.find((item) => item !== null && item !== undefined);
-    target.push(sample === undefined ? "" : emptyFromSample(sample));
+    if (isCollection(path)) {
+        const key = pathKey(path);
+        const field = translationModel.identity(key);
+        const template = translationModel.nested[key]?.[1] || translationModel.templates[key];
+        const id = await askEditor(duplicate ? "Duplicate record" : "Add record",
+            "Enter a stable ID shared across languages. Use lowercase letters, digits, hyphens or underscores.",
+            duplicate ? "Duplicate" : "Add", true);
+        if (!id) return;
+        if (!/^[a-z0-9][a-z0-9_-]*$/.test(id) || target.some(item => item[field] === id)) {
+            setStatus("Choose a valid, unique ID.", "error");
+            return;
+        }
+        const item = { ...structuredClone(duplicate || template), [field]: id };
+        if (key === "engagements") {
+            delete item.cvKey;
+            delete item.cvRevision;
+            item.featured = false;
+        }
+        if (duplicate && ["booksList", "legendsList", "personalProjects"].includes(key)) item.isActive = false;
+        target.push(item);
+        delete editorNavigation.prefs.filters[state.file + "/" + key];
+    } else {
+        target.push(sample === undefined ? "" : emptyFromSample(sample));
+    }
     state.arrayIndexes[pathKey(path)] = target.length - 1;
     markDirty();
     renderForm();
@@ -273,15 +259,18 @@ function addReorderControls(summary, arrayPath, index, total) {
 
 function setArrayIndex(path, index) {
     state.arrayIndexes[pathKey(path)] = index;
+    editorHistory.checkpoint();
     renderForm();
 }
 
-function deleteArrayItem(path, index) {
+async function deleteArrayItem(path, index) {
     const target = getAtPath(path);
     if (!Array.isArray(target) || !target.length) {
         return;
     }
 
+    const name = getItemLabel(target[index], "item " + (index + 1));
+    if (!await askEditor("Delete record?", "Remove “" + name + "” from " + selectedPath() + "?", "Delete")) return;
     target.splice(index, 1);
     state.arrayIndexes[pathKey(path)] = Math.max(0, Math.min(index, target.length - 1));
     markDirty();
@@ -341,7 +330,9 @@ function renderPrimitive(container, path, key, value) {
     }
 
     const label = document.createElement("label");
-    label.textContent = String(key);
+    label.textContent = path.length === 3 && isCollection(path.slice(0, 1))
+        ? ({ img: "Image", id: "Record ID", youTubeID: "YouTube ID" }[key] || humanizeKey(key).replace(/^./, c => c.toUpperCase()))
+        : String(key);
 
     const pathText = document.createElement("span");
     pathText.className = "field-path";
@@ -349,7 +340,12 @@ function renderPrimitive(container, path, key, value) {
     label.appendChild(pathText);
 
     let input;
-    if (typeof value === "boolean") {
+    const choices = state.file === engagementFile && Object.hasOwn(translationModel.choices, key) && translationModel.choices[key];
+    if (choices) {
+        input = document.createElement("select");
+        for (const option of choices) input.add(new Option(option, option, false, value === option));
+        input.onchange = () => { setAtPath(path, input.value); markDirty(); };
+    } else if (typeof value === "boolean") {
         input = document.createElement("select");
         ["true", "false"].forEach((optionValue) => {
             const option = document.createElement("option");
@@ -368,7 +364,7 @@ function renderPrimitive(container, path, key, value) {
         input.value = value;
         input.addEventListener("input", () => {
             setAtPath(path, Number(input.value));
-            markDirty();
+            markDirty(input);
         });
     } else if (value === null) {
         input = document.createElement("input");
@@ -380,16 +376,29 @@ function renderPrimitive(container, path, key, value) {
         input.rows = input.value.length > 120 || input.value.includes("\n") ? 4 : 2;
         input.addEventListener("input", () => {
             setAtPath(path, input.value);
-            markDirty();
+            markDirty(input);
         });
     }
 
+    if (isCollection(path.slice(0, -2)) && key === translationModel.identity(pathKey(path.slice(0, -2)))) {
+        input.readOnly = true;
+        input.rows = 1;
+    }
     field.appendChild(label);
     field.appendChild(input);
+    decorateField(field, path, input);
     container.appendChild(field);
 }
 
 function renderNode(container, value, path = [], key = "Root") {
+    if (state.file === "extraInfo.json" && pathKey(path) === "servicesList.services" && Array.isArray(value)) {
+        renderServices(container, value, path);
+        return;
+    }
+    if (isCollection(path) && Array.isArray(value)) {
+        renderCollection(container, value, path);
+        return;
+    }
     if (!Array.isArray(value) && !isObject(value)) {
         renderPrimitive(container, path, key, value);
         return;
@@ -455,24 +464,27 @@ function renderNode(container, value, path = [], key = "Root") {
         return;
     }
 
-    const keys = Array.isArray(value) ? value.map((_, index) => index) : Object.keys(value);
-    keys.forEach((childKey) => {
+    Object.keys(value).forEach((childKey) => {
+        if (state.file === engagementFile && ["cvKey", "cvRevision"].includes(childKey)) return;
         const childPath = path.concat(childKey);
         const childValue = value[childKey];
 
         if (Array.isArray(childValue) || isObject(childValue)) {
             const details = document.createElement("details");
-            details.open = path.length < 2;
+            details.dataset.path = pathKey(childPath);
+            const pref = state.file + "/" + details.dataset.path;
+            const expanded = state.expanded.get(details.dataset.path) ?? editorNavigation.prefs.expanded[pref] ??
+                (childKey === "description" || path.length < 2 && !translationModel.nested[details.dataset.path]);
+            details.open = expanded || Boolean(pathMatches(childPath, state.focusPath));
+            details.ontoggle = () => {
+                if (!details.isConnected) return;
+                editorNavigation.prefs.expanded[pref] = details.open;
+                editorNavigation.persist();
+            };
             const summary = document.createElement("summary");
-            if (Array.isArray(value)) {
-                summary.className = "array-item-summary";
-                const itemLabel = document.createElement("span");
-                itemLabel.textContent = String(Number(childKey) + 1) + ". " + getItemLabel(childValue, "Item " + (Number(childKey) + 1));
-                summary.appendChild(itemLabel);
-                addReorderControls(summary, path, Number(childKey), value.length);
-            } else {
-                summary.textContent = String(childKey);
-            }
+            summary.textContent = isCollection(childPath)
+                ? humanizeKey(childKey) + " (" + childValue.length + ")"
+                : String(childKey);
             details.appendChild(summary);
             renderNode(details, childValue, childPath, childKey);
             fields.appendChild(details);
@@ -486,7 +498,8 @@ function renderNode(container, value, path = [], key = "Root") {
         const removeButton = document.createElement("button");
         removeButton.type = "button";
         removeButton.textContent = "Remove " + String(key);
-        removeButton.addEventListener("click", () => {
+        removeButton.addEventListener("click", async () => {
+            if (!await askEditor("Remove section?", "Remove " + titleFromPath(path) + " and all its fields?", "Remove")) return;
             removeAtPath(path);
             markDirty();
             renderForm();
@@ -499,11 +512,26 @@ function renderNode(container, value, path = [], key = "Root") {
 }
 
 function renderForm() {
+    editorNavigation.remember();
+    state.expanded = new Map();
+    if (el.formEditor.dataset.file === state.file) {
+        for (const section of el.formEditor.querySelectorAll("details[data-path]")) {
+            state.expanded.set(section.dataset.path, section.open);
+        }
+    }
+    el.formEditor.dataset.file = state.file;
     el.formEditor.innerHTML = "";
     if (state.data !== null) {
-        renderNode(el.formEditor, state.data);
+        const keys = Object.keys(state.data);
+        if (keys.length === 1 && isCollection(keys)) {
+            renderNode(el.formEditor, state.data[keys[0]], keys, keys[0]);
+        } else {
+            renderNode(el.formEditor, state.data);
+        }
         if (state.focusPath) {
-            const focused = el.formEditor.querySelector(".focused-field textarea, .focused-field input, .focused-field select");
+            const focused = el.formEditor.querySelector(".focused-field textarea, .focused-field input, .focused-field select") ||
+                Array.from(el.formEditor.querySelectorAll("details[data-path]"))
+                    .find(node => node.dataset.path === pathKey(state.focusPath))?.querySelector("summary");
             if (focused) {
                 focused.scrollIntoView({ behavior: "smooth", block: "center" });
                 focused.focus();
@@ -515,7 +543,7 @@ function renderForm() {
 
 function validateJson() {
     const data = dataToJson();
-    JSON.stringify(data);
+    translationModel.validate(data, state.file);
     return data;
 }
 
@@ -524,7 +552,13 @@ function renderLanguages() {
     state.languages.forEach((language) => {
         const button = document.createElement("button");
         button.className = language === state.language ? "active" : "";
-        button.innerHTML = "<span>" + language + "</span><span class='count'>" + (state.filesByLanguage[language] || []).length + "</span>";
+        button.dataset.language = language;
+        const label = document.createElement("span");
+        label.textContent = language;
+        const count = document.createElement("span");
+        count.className = "count";
+        count.textContent = (state.filesByLanguage[language] || []).filter(file => file !== engagementFile).length;
+        button.append(label, count);
         button.addEventListener("click", () => selectLanguage(language));
         el.languages.appendChild(button);
     });
@@ -533,23 +567,25 @@ function renderLanguages() {
 function renderFiles() {
     const files = state.filesByLanguage[state.language] || [];
     el.files.innerHTML = "";
-    el.fileCount.textContent = files.length ? files.length + " JSON" : "";
+    el.fileCount.textContent = files.includes(engagementFile) ? (files.length - 1) + " JSON + 1 shared" : "";
 
     files.forEach((file) => {
         const button = document.createElement("button");
         button.className = file === state.file ? "active" : "";
-        button.textContent = file;
+        button.textContent = sections[file] || file;
+        button.title = file;
         button.addEventListener("click", () => loadFile(state.language, file));
         el.files.appendChild(button);
     });
 }
 
 function renderSelection() {
+    editorHistory.refresh();
     renderLanguages();
     renderFiles();
 
     const hasFile = Boolean(state.language && state.file);
-    el.title.textContent = hasFile ? state.file : "Select a JSON file";
+    el.title.textContent = hasFile ? (sections[state.file] || state.file) + (state.dirty ? " *" : "") : "Select a JSON file";
     el.subtitle.textContent = hasFile ? selectedPath() : state.language ? "Choose a file in " + state.language + "." : "Choose a language and file to begin.";
     el.formEditor.hidden = !hasFile || state.rawMode;
     el.rawEditor.hidden = !hasFile || !state.rawMode;
@@ -557,14 +593,25 @@ function renderSelection() {
     el.save.disabled = !hasFile || !state.dirty;
     el.rawToggle.disabled = !hasFile;
     el.rawToggle.textContent = state.rawMode ? "Form fields" : "Raw JSON";
-    el.syncMissing.disabled = !hasFile;
+    const shared = state.file === engagementFile;
+    el.syncMissing.hidden = shared;
+    document.getElementById("importExcel").hidden = !shared || state.rawMode;
+    el.syncMissing.disabled = !hasFile || shared;
+    const catalogButton = document.getElementById("catalogButton");
+    catalogButton.hidden = !hasFile || !Object.hasOwn(translationModel.collections, state.file);
+    catalogButton.disabled = state.dirty;
+    const review = document.getElementById("reviewFile");
+    review.hidden = shared || !hasFile || state.language === "en" || !state.filesByLanguage.en?.includes(state.file);
+    review.disabled = state.dirty;
+    review.title = state.dirty ? "Save edits before reviewing" : "Compare saved translations with English";
     el.validate.disabled = !hasFile;
+    el.minifyLanguage.hidden = el.minifyAll.hidden = shared;
     el.minifyLanguage.disabled = !state.language;
 }
 
-function assertCleanChange() {
+async function assertCleanChange() {
     if (state.dirty) {
-        return confirm("Discard unsaved changes?");
+        return askEditor("Discard unsaved changes?", "Edits to " + selectedPath() + " will be lost.", "Discard");
     }
 
     return true;
@@ -572,6 +619,13 @@ function assertCleanChange() {
 
 async function loadState() {
     const data = await api("/api/state");
+    for (const files of Object.values(data.filesByLanguage)) {
+        if (files.length) files.push(engagementFile);
+    }
+    if (state.dirty && !data.filesByLanguage[state.language]?.includes(state.file)) {
+        setStatus("The open file disappeared from disk. Your unsaved edits are still open.", "error");
+        return;
+    }
     state.languages = data.languages;
     state.filesByLanguage = data.filesByLanguage;
 
@@ -593,7 +647,13 @@ async function loadState() {
 }
 
 async function selectLanguage(language) {
-    if (!assertCleanChange()) {
+    const files = state.filesByLanguage[language] || [];
+    if (files.length) {
+        await loadFile(language, files.includes(state.file) ? state.file : files[0]);
+        queueSearch();
+        return;
+    }
+    if (!await assertCleanChange()) {
         return;
     }
 
@@ -606,6 +666,7 @@ async function selectLanguage(language) {
     state.focusPath = null;
     el.rawEditor.value = "";
     el.formEditor.innerHTML = "";
+    editorNavigation.remember();
     renderSelection();
     queueSearch();
 }
@@ -641,7 +702,7 @@ function applyFocusPath(path) {
 async function searchFile(language, file, query) {
     const cacheKey = language + "/" + file;
     if (!state.searchCache[cacheKey]) {
-        const response = await api("/api/json/" + encodeURIComponent(language) + "/" + encodeURIComponent(file.replace(/\.json$/i, "")));
+        const response = await api(fileUrl(language, file));
         state.searchCache[cacheKey] = JSON.parse(response.content);
     }
 
@@ -692,7 +753,7 @@ async function runSearch() {
     }
 
     const filesToSearch = el.searchAllFiles.checked
-        ? state.languages.flatMap((language) => (state.filesByLanguage[language] || []).map((file) => ({ language, file })))
+        ? state.languages.flatMap((language) => (state.filesByLanguage[language] || []).filter(file => file !== engagementFile || language === state.languages[0]).map((file) => ({ language, file })))
         : (state.filesByLanguage[state.language] || []).map((file) => ({ language: state.language, file }));
 
     const batches = await Promise.all(filesToSearch.map(({ language, file }) => searchFile(language, file, query)));
@@ -707,15 +768,50 @@ function queueSearch() {
 }
 
 async function loadFile(language, file, focusPath = null) {
-    if (!assertCleanChange()) {
+    if (!await assertCleanChange()) {
         return;
     }
 
-    const data = await api("/api/json/" + encodeURIComponent(language) + "/" + encodeURIComponent(file.replace(/\.json$/i, "")));
+    const request = Symbol();
+    state.pending = request;
+    const url = fileUrl(language, file);
+    const snapshot = state.rawMode ? el.rawEditor.value : JSON.stringify(state.data);
+    let data, english, parsed;
+    try {
+        [data, english] = await Promise.all([
+            api(url),
+            file !== engagementFile && language !== "en" && state.filesByLanguage.en?.includes(file)
+                ? api("/api/json/en/" + encodeURIComponent(file)) : null,
+        ]);
+        if (request !== state.pending) return;
+        if (snapshot !== (state.rawMode ? el.rawEditor.value : JSON.stringify(state.data))) {
+            return setStatus("Kept changes made while loading. Select the file again to switch.", "error");
+        }
+        parsed = JSON.parse(data.content);
+        state.reference = english ? JSON.parse(english.content) : null;
+    } catch (error) {
+        return setStatus("Could not load " + file + ": " + error.message, "error");
+    }
+    const previous = state.file === file ? state.data : null;
+    const indexes = state.arrayIndexes;
     state.language = language;
     state.file = file;
-    state.data = JSON.parse(data.content);
+    state.original = data.content;
+    state.defaults = data.defaults;
+    state.data = parsed;
+    if (state.file && !previous) document.getElementById("editorWrap").scrollTop = 0;
     state.arrayIndexes = {};
+    state.focusPath = null;
+    const missing = [];
+    for (const path of translationModel.paths(file)) {
+        const field = translationModel.identity(path);
+        const id = translationModel.lookup(previous, path)?.[indexes[path] || 0]?.[field] ??
+            editorNavigation.prefs.records[file + "/" + path];
+        if (!id) continue;
+        const index = translationModel.lookup(state.data, path)?.findIndex(item => item[field] === id) ?? -1;
+        if (index >= 0) state.arrayIndexes[path] = index;
+        else missing.push(id);
+    }
     if (focusPath) {
         applyFocusPath(focusPath);
     }
@@ -723,79 +819,48 @@ async function loadFile(language, file, focusPath = null) {
     state.dirty = false;
     el.rawEditor.value = JSON.stringify(state.data, null, "\t") + "\n";
     el.rawEditor.classList.remove("invalid");
+    editorHistory.reset();
     renderForm();
     renderSelection();
-    setStatus("Loaded " + selectedPath() + ".", "ok");
+    if (missing.length && !focusPath) setStatus("Unavailable in " + language + ": " + missing.join(", ") + ". Showing first item.", "error");
+    else setStatus("Loaded " + selectedPath() + ".", "ok");
 }
 
 async function saveFile() {
     try {
+        editorHistory.checkpoint();
         const content = JSON.stringify(validateJson(), null, "\t") + "\n";
-        const data = await api("/api/json/" + encodeURIComponent(state.language) + "/" + encodeURIComponent(state.file.replace(/\.json$/i, "")), {
+        const { language, file, original } = state;
+        const data = await api(fileUrl(language, file), {
             method: "PUT",
-            body: JSON.stringify({ content, generateMin: true }),
+            body: JSON.stringify({ content, original: state.original, generateMin: true }),
         });
-        delete state.searchCache[state.language + "/" + state.file];
-        state.dirty = false;
-        await loadFile(state.language, state.file);
-        setStatus("Saved " + data.saved + " and generated " + data.minified.join(", ") + ".", "ok");
+        if (file === engagementFile) state.searchCache = {};
+        else delete state.searchCache[language + "/" + file];
+        if (language !== state.language || file !== state.file || original !== state.original) return;
+        state.original = content;
+        state.dirty = editorHistory.dirty();
+        renderSelection();
+        setStatus("Saved " + data.saved + (file === engagementFile ? "." : " and its minified copy."), "ok");
     } catch (error) {
         el.rawEditor.classList.add("invalid");
         setStatus(error.message, "error");
     }
 }
 
-async function syncMissingStructure() {
-    if (!state.language || !state.file || !state.data) {
-        return;
-    }
-
-    try {
-        const sourceData = validateJson();
-        const updates = [];
-        const targetLanguages = state.languages.filter((language) => language !== state.language);
-
-        for (const language of targetLanguages) {
-            if (!(state.filesByLanguage[language] || []).includes(state.file)) {
-                updates.push(language + ": missing file");
-                continue;
-            }
-
-            const response = await api("/api/json/" + encodeURIComponent(language) + "/" + encodeURIComponent(state.file.replace(/\.json$/i, "")));
-            const targetData = JSON.parse(response.content);
-            const merged = cloneMissingStructure(sourceData, targetData);
-
-            if (!merged.changed) {
-                updates.push(language + ": already complete");
-                continue;
-            }
-
-            const content = JSON.stringify(merged.value, null, "\t") + "\n";
-            await api("/api/json/" + encodeURIComponent(language) + "/" + encodeURIComponent(state.file.replace(/\.json$/i, "")), {
-                method: "PUT",
-                body: JSON.stringify({ content, generateMin: true }),
-            });
-            delete state.searchCache[language + "/" + state.file];
-            updates.push(language + ": updated");
-        }
-
-        setStatus("Synced missing structure from " + state.language + "/" + state.file + ". " + updates.join("; "), "ok");
-    } catch (error) {
-        setStatus(error.message, "error");
-    }
-}
-
 async function addLanguage() {
     const language = el.newLanguage.value.trim();
-    if (!language) {
+    if (!language || !await assertCleanChange()) {
         return;
     }
 
     try {
         await api("/api/languages", { method: "POST", body: JSON.stringify({ language }) });
         el.newLanguage.value = "";
+        state.dirty = false;
         state.language = language;
         state.file = "";
+        editorNavigation.remember();
         await loadState();
         setStatus("Created language " + language + ".", "ok");
     } catch (error) {
@@ -824,22 +889,24 @@ async function addFile() {
 }
 
 el.rawEditor.addEventListener("input", () => {
-    state.dirty = true;
     el.rawEditor.classList.remove("invalid");
-    renderSelection();
+    markDirty(el.rawEditor);
 });
 el.save.addEventListener("click", saveFile);
 el.syncMissing.addEventListener("click", syncMissingStructure);
 el.rawToggle.addEventListener("click", () => {
     try {
         if (state.rawMode) {
-            state.data = JSON.parse(el.rawEditor.value);
-            renderForm();
+            const parsed = JSON.parse(el.rawEditor.value);
+            translationModel.validate(parsed, state.file);
+            state.data = parsed;
             state.rawMode = false;
+            renderForm();
         } else {
             el.rawEditor.value = JSON.stringify(state.data, null, "\t") + "\n";
             state.rawMode = true;
         }
+        editorHistory.checkpoint();
         renderSelection();
         setStatus(state.rawMode ? "Raw JSON editor enabled." : "Form editor enabled.", "ok");
     } catch (error) {
@@ -847,10 +914,22 @@ el.rawToggle.addEventListener("click", () => {
         setStatus(error.message, "error");
     }
 });
-el.validate.addEventListener("click", () => {
+el.validate.addEventListener("click", async () => {
     try {
-        validateJson();
-        setStatus("Current data is valid JSON.", "ok");
+        const { language, file } = state;
+        const { errors, warnings } = await api("/api/validate", {
+            method: "POST", body: JSON.stringify({ language, file, data: validateJson() }),
+        });
+        if (state.language !== language || state.file !== file) return;
+        const summary = errors.length + (errors.length === 1 ? " error" : " errors") +
+            " · " + warnings.length + (warnings.length === 1 ? " warning" : " warnings");
+        setStatus(summary, errors.length ? "error" : warnings.length ? "" : "ok");
+        if (errors.length || warnings.length) {
+            const results = document.getElementById("auditResults");
+            results.querySelector("h2").textContent = language + "/" + file;
+            results.querySelector("pre").textContent = [summary, "", ...errors.map(x => "Error · " + x), ...warnings.map(x => "Warning · " + x)].join("\n");
+            results.showModal();
+        }
     } catch (error) {
         el.rawEditor.classList.add("invalid");
         setStatus(error.message, "error");
@@ -872,18 +951,18 @@ el.minifyAll.addEventListener("click", async () => {
         setStatus(error.message, "error");
     }
 });
+window.addEventListener("beforeunload", event => {
+    if (state.dirty) {
+        event.preventDefault();
+        event.returnValue = "";
+    }
+});
 el.refresh.addEventListener("click", loadState);
 el.addLanguage.addEventListener("click", addLanguage);
 el.addFile.addEventListener("click", addFile);
 el.searchInput.addEventListener("input", queueSearch);
 el.searchAllFiles.addEventListener("change", queueSearch);
-el.pickFirst.addEventListener("click", () => {
-    const first = (state.filesByLanguage[state.language] || [])[0];
-    if (first) {
-        loadFile(state.language, first);
-    }
-});
 el.newLanguage.addEventListener("keydown", (event) => event.key === "Enter" && addLanguage());
 el.newFile.addEventListener("keydown", (event) => event.key === "Enter" && addFile());
 
-loadState().catch((error) => setStatus(error.message, "error"));
+loadState().then(editorNavigation.restore).catch((error) => setStatus(error.message, "error"));

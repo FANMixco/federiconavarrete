@@ -2,11 +2,11 @@
   "portfolio": "Federico Navarrete",
   "language": "Idioma",
   "title": "Charlas y eventos",
-  "intro": "Federico Navarrete habla sobre desarrollo de software, gestión de costes en la nube, literatura salvadoreña e intercambio cultural. Explora sus intervenciones y apariciones públicas documentadas.",
+  "intro": "Federico Navarrete habla sobre IA, desarrollo de software, costes de la nube, carreras profesionales en Europa y literatura salvadoreña.",
   "browse": "Explorar eventos",
   "invite": "Reserva una charla de 15 minutos",
   "topics": "Temas de las charlas",
-  "topicSoftware": "Desarrollo de software sin código",
+  "topicSoftware": "IA y desarrollo de software",
   "topicCloud": "FinOps y gestión de costes en la nube",
   "topicCulture": "Folclore salvadoreño e intercambio cultural",
   "featured": "Intervenciones destacadas",
@@ -28,7 +28,9 @@
     "literature": "Literatura y cultura",
     "public-speaking": "Oratoria y liderazgo",
     "media": "Medios y entrevistas",
-    "other": "Otras apariciones"
+    "other": "Otras apariciones",
+    "career": "Carrera profesional",
+    "education": "Educación"
   },
   "roles": {
     "speaker": "Ponente",
@@ -41,5 +43,10 @@
     "subject": "Protagonista de la cobertura",
     "author": "Autor destacado",
     "organizer": "Organizador"
-  }
+  },
+  "topicCareer": "Carreras profesionales en Europa",
+  "scope": "Mostrar",
+  "speakingOnly": "Charlas y talleres",
+  "allEvents": "Todas las apariciones",
+  "slides": "Ver diapositivas"
 }
