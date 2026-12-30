@@ -7,13 +7,23 @@
 }
 .content-strip button {
     background: transparent;
-    color: #bfbacb;
+    color: #6c757d;
     border: 0;
     height: 44px;
-    border-radius: 50%;
+    border-radius: 0;
+    appearance: none;
+    -webkit-tap-highlight-color: transparent;
 }
 .content-strip button:not([hidden]) { display: grid; place-items: center; padding: 0; }
-.content-strip button:hover { color: white; background: #ffffff14; }
+.content-strip button:is(:hover, :focus, :active) { background: transparent; box-shadow: none; }
+.content-strip button svg, .content-strip .strip-toggle { opacity: .5; }
+.content-strip button:is(:hover, :focus, :active) svg, .content-strip .strip-toggle:is(:hover, :focus, :active) { opacity: .9; }
+@media (prefers-color-scheme: dark) {
+    .content-strip button { color: var(--beige, #e9ecef); }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .content-strip button svg { transition: opacity .15s ease; }
+}
 .content-strip :focus-visible { outline: 2px solid #ffc844; outline-offset: -3px; }
 .strip-track {
     display: flex;
