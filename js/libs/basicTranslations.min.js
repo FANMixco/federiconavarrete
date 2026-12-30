@@ -4,7 +4,7 @@ let tErr1,
     basicInfo,
     totalGenerics;
 
-fetchData(`${jsonLoc}/generics.json?v=3`)
+fetchData(`${jsonLoc}/generics.json?v=4`)
     .then(data => {
         genericTranslations = data;
         document.dispatchEvent(new CustomEvent('genericsLoaded'));

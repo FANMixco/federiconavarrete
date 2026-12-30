@@ -789,11 +789,6 @@ a#aBooksModal {
     transform: scale(90%);
 }
 
-#eventsIframe {
-    width: 100%;
-    height: 95px;
-}
-
 #awardsList,
 #servicesList {
     max-width: 100%;
