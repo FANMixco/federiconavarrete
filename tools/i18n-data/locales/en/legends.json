@@ -1,0 +1,45 @@
+{
+	"legendsList": [
+		{
+			"id": "cadejo",
+			"title": "The Good and The Bad Cadejo",
+			"isActive": true
+		},
+		{
+			"id": "guirola",
+			"title": "The Guirola Family"
+		},
+		{
+			"id": "mulus",
+			"title": "The Mulus"
+		},
+		{
+			"id": "arbolario",
+			"title": "The Arbolarios"
+		},
+		{
+			"id": "knight",
+			"title": "The Black Knight"
+		},
+		{
+			"id": "wagon",
+			"title": "The Squeaky Wagon"
+		},
+		{
+			"id": "cuyancua",
+			"title": "The Cuyancua"
+		},
+		{
+			"id": "siguanaba",
+			"title": "The Siguanaba’s hammock"
+		},
+		{
+			"id": "chasca",
+			"title": "Chasca “The virgin of the water”"
+		},
+		{
+			"id": "treasure",
+			"title": "The Pirate Treasures of Meanguera Island"
+		}
+	]
+}

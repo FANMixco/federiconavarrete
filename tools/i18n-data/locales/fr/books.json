@@ -1,0 +1,94 @@
+{
+	"booksList": [
+		{
+			"id": "hp",
+			"title": "Harry Potter et l’Ordre du Phénix",
+			"img": "fr/HP",
+			"link": "a.co/d/0cbC9LcR"
+		},
+		{
+			"id": "mybook1",
+			"title": "Légendes Éternelles d’El Salvador",
+			"img": "fr/mybook1",
+			"link": "a.co/d/7EyHZZm",
+			"isActive": true
+		},
+		{
+			"id": "wf",
+			"title": "Comment se faire des amis",
+			"img": "fr/WF",
+			"link": "a.co/d/08q1JPpf"
+		},
+		{
+			"id": "principles",
+			"title": "L’ordre mondial en mutation",
+			"img": "fr/principles",
+			"link": "a.co/d/0hovifLT"
+		},
+		{
+			"id": "ai",
+			"title": "I.A. La Plus Grande Mutation de l’Histoire",
+			"img": "fr/ai",
+			"link": "a.co/d/0fTxiyaO"
+		},
+		{
+			"id": "moves",
+			"title": "Cinq coups d’avance",
+			"img": "fr/moves",
+			"link": "a.co/d/0iszgM0d"
+		},
+		{
+			"id": "worry",
+			"title": "Triomphez de vos soucis : vivez que diable !",
+			"img": "fr/worry",
+			"link": "a.co/d/08Xclrst"
+		},
+		{
+			"id": "warming",
+			"title": "Climat : comment éviter un désastre",
+			"img": "fr/warming",
+			"link": "a.co/d/04pRp9gz"
+		},
+		{
+			"id": "linkedin",
+			"title": "Personal Branding with LinkedIn: The Think Natalia Method"
+		},
+		{
+			"id": "coach",
+			"title": "Bill Campbell : le trillion dollar coach",
+			"img": "fr/coach",
+			"author": "Alan Eagle, Eric Schmidt, Jonathan Rosenberg",
+			"link": "a.co/d/0gheMnGO"
+		},
+		{
+			"id": "targeted",
+			"title": "L’affaire Cambridge Analytica",
+			"img": "fr/targeted",
+			"link": "a.co/d/09xrFHix"
+		},
+		{
+			"id": "blood",
+			"title": "Bad Blood",
+			"img": "fr/blood",
+			"link": "amzn.eu/d/04e0wHx4"
+		},
+		{
+			"id": "impossible",
+			"title": "The 25 Laws for Doing The Impossible"
+		},
+		{
+			"id": "arch",
+			"title": "Software Architecture for Developers"
+		},
+		{
+			"id": "sm",
+			"title": "User Story Mapping"
+		},
+		{
+			"id": "monk",
+			"title": "Le moine qui vendit sa Ferrari",
+			"img": "fr/monk",
+			"link": "amzn.eu/d/04CEnkBa"
+		}
+	]
+}

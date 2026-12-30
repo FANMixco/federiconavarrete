@@ -27,6 +27,8 @@
 	"more": "Plus…",
 	"softSkills": "Compétences humaines et business",
 	"testimonials": "Témoignages",
+	"pauseRotation": "Suspendre le défilement",
+	"startRotation": "Démarrer le défilement",
 	"previous": "Précédent",
 	"next": "Suivant",
 	"personalProjects": "Projets personnels",
@@ -62,8 +64,15 @@
 	"quote": "Comme un phénix 🐦‍🔥, renaissez plus fort de VOS cendres à chaque fois ⌛.",
 	"asSeen": "Vu sur 🎙️",
 	"servicesM": "Services",
+	"sampleBuy": "Obtenir un exemplaire",
+	"sampleRead": "Lire un extrait",
+	"sampleOpen": "Ouvrir sur Amazon",
+	"sampleTitle": "Miroirs espagnols",
+	"sampleFrame": "Extrait Amazon Kindle de Miroirs espagnols",
+	"sampleCopied": "Lien de l’extrait copié",
 	"bookId": "B0H67S4MXY",
 	"blog": "Blog",
 	"memoryGameTitle": "Jeu de mémoire",
-	"officialSiteLanguage": "Langue officielle du site"
+	"officialSiteLanguage": "Langue officielle du site",
+	"bookMsg1": "Disponible en formats Kindle, broché et relié"
 }

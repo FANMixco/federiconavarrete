@@ -1,12 +1,14 @@
 {
 	"booksList": [
 		{
+			"id": "hp",
 			"title": "Harry Potter and the Order of the Phoenix",
 			"img": "en/HP",
 			"author": "J.K. Rowling",
 			"link": "a.co/d/9wv9OtL"
 		},
 		{
+			"id": "mybook1",
 			"title": "Timeless Stories of El Salvador",
 			"img": "en/mybook1",
 			"author": "Federico Navarrete",
@@ -14,84 +16,98 @@
 			"isActive": true
 		},
 		{
+			"id": "wf",
 			"title": "How to Win Friends and Influence People",
 			"img": "en/WF",
 			"author": "Dale Carnegie",
 			"link": "a.co/d/dv3T0Ij"
 		},
 		{
+			"id": "principles",
 			"title": "Principles for Dealing with the Changing World Order: Why Nations Succeed and Fail",
 			"img": "en/principles",
 			"author": "Ray Dalio",
 			"link": "a.co/d/12dyVB0"
 		},
 		{
+			"id": "ai",
 			"title": "AI Superpowers: China, Silicon Valley, and the New World Order",
 			"img": "en/ai",
 			"author": "Kai-Fu Lee",
 			"link": "a.co/d/ftEsNn0"
 		},
 		{
+			"id": "moves",
 			"title": "Your Next Five Moves",
 			"img": "en/moves",
 			"author": "Patrick Bet-David",
 			"link": "a.co/d/28CuhGD"
 		},
 		{
+			"id": "worry",
 			"title": "How to Stop Worrying and Start Living",
 			"img": "en/worry",
 			"author": "Dale Carnegie",
 			"link": "a.co/d/1UC04Jk"
 		},
 		{
+			"id": "warming",
 			"title": "How to Avoid a Climate Disaster",
 			"img": "en/warming",
 			"author": "Bill Gates",
 			"link": "a.co/d/d0hNBxA"
 		},
 		{
+			"id": "linkedin",
 			"title": "Personal Branding with LinkedIn: The Think Natalia Method",
 			"img": "en/linkedin",
 			"author": "Natalia Wiechowski",
 			"link": "a.co/d/8nNePF0"
 		},
 		{
+			"id": "coach",
 			"title": "Trillion Dollar Coach",
 			"img": "en/coach",
 			"author": "Alan Eagle, Eric Schmidt, and Jonathan Rosenberg",
 			"link": "a.co/d/5U5fk5R"
 		},
 		{
+			"id": "targeted",
 			"title": "Targeted: The Cambridge Analytica Whistleblower's Inside Story of How Big Data, Trump, and Facebook Broke Democracy and How It Can Happen Again",
 			"img": "en/targeted",
 			"author": "Brittany Kaiser",
 			"link": "a.co/d/8KobZ0Q"
 		},
 		{
+			"id": "blood",
 			"title": "Bad Blood: Secrets and Lies in a Silicon Valley Startup",
 			"img": "en/blood",
 			"author": "John Carreyrou",
 			"link": "a.co/d/8TqTxzm"
 		},
 		{
+			"id": "impossible",
 			"title": "The 25 Laws for Doing The Impossible",
 			"img": "en/impossible",
 			"author": "Patrick Bet-David",
 			"link": "a.co/d/djGl5qn"
 		},
 		{
+			"id": "arch",
 			"title": "Software Architecture for Developers",
 			"img": "en/arch",
 			"author": "Simon Brown",
 			"link": "bit.ly/3I29FjM"
 		},
 		{
+			"id": "sm",
 			"title": "User Story Mapping: Discover the Whole Story, Build the Right Product",
 			"img": "en/sm",
 			"author": "Jeff Patton",
 			"link": "a.co/d/iZOj4V1"
 		},
 		{
+			"id": "monk",
 			"title": "The Monk Who Sold His Ferrari",
 			"img": "en/monk",
 			"author": "Robin Sharma",

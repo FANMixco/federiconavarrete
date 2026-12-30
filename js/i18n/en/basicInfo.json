@@ -16,16 +16,19 @@
 	},
 	"booksStories": [
 		{
+			"id": "volume-1",
 			"title": "Timeless Stories of El Salvador V1",
 			"link": "books2read.com/tstories-v1",
 			"image": "book_medium"
 		},
 		{
+			"id": "volume-2",
 			"title": "Timeless Stories of El Salvador V2",
 			"link": "books2read.com/tstories-v2",
 			"image": "second_medium"
 		},
 		{
+			"id": "spanish-mirrors",
 			"title": "Timeless Stories of El Salvador: Spanish Mirrors",
 			"link": "books2read.com/tstories-mirrors",
 			"image": "mirrors_medium",

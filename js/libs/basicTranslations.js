@@ -4,7 +4,7 @@ let tErr1,
     basicInfo,
     totalGenerics;
 
-fetchData(`${jsonLoc}/generics.json?v=3`)
+fetchData(`${jsonLoc}/generics.json?v=5`)
     .then(data => {
         genericTranslations = data;
         document.dispatchEvent(new CustomEvent('genericsLoaded'));
@@ -14,6 +14,7 @@ fetchData(`${jsonLoc}/generics.json?v=3`)
                 // handle result
                 fetchData(`${jsonLoc}/basicInfo.json`).then(data => {
                     basicInfo = data;
+                    setupBookPreview(data.booksStories?.find(book => book.id === "spanish-mirrors"));
                     loadTranslationsWithRetry(loadBasicInfo, () => { });
                     addExtraIcons();
                 })
@@ -103,16 +104,9 @@ function loadTranslations() {
                       url = isSpeaking ? item.href : isMemoryGame ? 'https://tstories.federiconavarrete.com/memory-game.html' : `${urlB}${currentLoc}.federiconavarrete.com`,
                       previewParams = isMemoryGame ? gameParams : new URLSearchParams({ lang: iLang }),
                       embeddablePage = isSpeaking || isMemoryGame,
-                      pTitle = isSpeaking ? genericTranslations.speakingEvents : isMemoryGame ? genericTranslations.memoryGameTitle : (currentLoc == 'apps') ? genericTranslations.projectsGallery : (currentLoc == 'books') ? genericTranslations.recommendedBooks : genericTranslations.presentationsGallery,
-                      btnFullScreen = gId('btn-full-screen');
-
-                gId('zoomTitle').innerHTML = pTitle;
-
-                loadIframe("divPreview", pTitle, embeddablePage ? `${url}?embed=1&${previewParams}` : `${url}?isIframe=true`, 'id="gPreview" class="previewerIframe"');
-
-                btnFullScreen.href = embeddablePage ? `${url}?${previewParams}` : url;
-                btnFullScreen.setAttribute('title', pTitle);
-                btnFullScreen.setAttribute('aria-label', pTitle);
+                      pTitle = isSpeaking ? genericTranslations.speakingEvents : isMemoryGame ? genericTranslations.memoryGameTitle : (currentLoc == 'apps') ? genericTranslations.projectsGallery : (currentLoc == 'books') ? genericTranslations.recommendedBooks : genericTranslations.presentationsGallery;
+                setGalleryPreview(pTitle, embeddablePage ? url + '?embed=1&' + previewParams : url + '?isIframe=true',
+                    embeddablePage ? url + '?' + previewParams : url);
             });
         });
         
@@ -270,9 +264,6 @@ function loadBasicInfo() {
             btnFullScreenPreview.setAttribute('aria-label', genericTranslations.winning);
         });
 
-        gAll('.iLang').forEach(item => {
-            item.src = `pages/${item.getAttribute('data-page')}.html?lang=${iLang}`;
-        });
         return true;
     }
     catch {
@@ -362,3 +353,76 @@ document.addEventListener('DOMContentLoaded', () => {
         return getFinalIcon(icon);
     }
 });
+
+function setGalleryPreview(title, src, href, label = title, frameTitle = title) {
+    gId('zoomTitle').textContent = title;
+    const external = gId('btn-full-screen');
+    external.href = href;
+    external.title = label;
+    external.setAttribute('aria-label', label);
+    const frame = document.createElement('iframe');
+    frame.id = 'gPreview';
+    frame.className = 'previewerIframe';
+    frame.title = frameTitle;
+    frame.src = src;
+    if (src.startsWith('https://read.amazon.com/')) frame.referrerPolicy = 'no-referrer';
+    gId('divPreview').replaceChildren(frame);
+}
+
+function setupBookPreview(book) {
+    if (!book) return;
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => setupBookPreview(book), { once: true });
+        return;
+    }
+    const card = document.getElementById('bookPreview');
+    const reader = document.getElementById('zoomPreview');
+    if (!card || !reader) return;
+    const text = genericTranslations;
+    const url = 'https://read.amazon.com/sample/' + encodeURIComponent(text.bookId) + '?clientId=share';
+    const buy = card.querySelector('.sample-buy');
+    buy.href = 'https://' + book.link.replace(/^https?:\/\//i, '');
+    buy.textContent = text.sampleBuy;
+    const cover = card.querySelector('img');
+    cover.src = 'img/mybook/preview_' + (['fr', 'es'].includes(iLang) ? iLang : 'en') + '.webp';
+    cover.alt = book.title;
+    card.querySelector('.sample-read').textContent = text.sampleRead;
+    for (const trigger of card.querySelectorAll('.sample-cover, .sample-read')) {
+        trigger.href = url;
+        trigger.onclick = event => {
+            if (!window.bootstrap?.Modal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            setGalleryPreview(text.sampleTitle, url, url, text.sampleOpen, text.sampleFrame);
+            reader.addEventListener('hidden.bs.modal', () => {
+                gId('divPreview').replaceChildren();
+                trigger.focus({ preventScroll: true });
+            }, { once: true });
+            bootstrap.Modal.getOrCreateInstance(reader).show(trigger);
+        };
+    }
+
+    const share = card.querySelector('.sample-share');
+    const status = card.querySelector('[role=status]');
+    share.title = text.share;
+    share.setAttribute('aria-label', text.share);
+    share.onclick = async () => {
+        const data = { title: book.title, url };
+        if (navigator.share && (!navigator.canShare || navigator.canShare(data))) {
+            try { await navigator.share(data); return; }
+            catch (error) { if (error.name === 'AbortError') return; }
+        }
+        try {
+            await navigator.clipboard.writeText(url);
+            status.textContent = text.sampleCopied;
+        } catch {
+            window.prompt(text.share, url);
+        }
+    };
+    card.hidden = false;
+    const contact = document.getElementById('contactMeFloat');
+    if (contact) {
+        new IntersectionObserver(([entry]) => {
+            contact.classList.toggle('over-book-actions', entry.isIntersecting);
+        }).observe(card.querySelector('.sample-actions'));
+    }
+}

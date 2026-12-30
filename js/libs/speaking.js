@@ -47,8 +47,19 @@
             document.querySelectorAll('[data-text]').forEach(element => {
                 element.textContent = labels[element.dataset.text];
             });
-            const { events } = await readJson('js/data/speaking-events.json');
-            const published = events.filter(event => event.verification === 'verified');
+            const [{ events }, { engagements }] = await Promise.all([
+                readJson('js/data/speaking-events.json'), readJson('js/data/speaking-engagements.json')
+            ]);
+            const archive = new Map(events.map(event => [event.id, event]));
+            const ids = new Set(engagements.map(event => event.id));
+            const published = engagements.map(event => ({
+                ...event, speaking: true, engagement: true,
+                image: event.logo ? { path: `img/events/${event.logo}.webp` } : archive.get(event.imageSourceId || event.id)?.image,
+                titleLanguage: archive.get(event.id)?.titleLanguage
+            }));
+            for (const event of events) {
+                if (event.verification === 'verified' && !ids.has(event.id)) published.push({ ...event, featured: false });
+            }
             published.sort((a, b) => (b.date || '').localeCompare(a.date || '') || a.name.localeCompare(b.name, locale));
             renderArchive(published, labels);
         } catch (error) {
@@ -58,6 +69,7 @@
     }
 
     function renderArchive(events, labels) {
+        const scope = get('filter-scope');
         const category = get('filter-category');
         const year = get('filter-year');
         const role = get('filter-role');
@@ -65,26 +77,33 @@
         const archive = get('archive-events');
 
         function options(select, values, names = {}) {
+            select.replaceChildren();
             select.add(new Option(labels.all, ''));
             for (const value of values) select.add(new Option(names[value] || value, value));
         }
 
-        const distinct = key => [...new Set(events.map(event => event[key]).filter(Boolean))];
-        options(category, distinct('category').sort((a, b) => labels.categories[a].localeCompare(labels.categories[b], locale)), labels.categories);
-        options(role, distinct('role').sort((a, b) => labels.roles[a].localeCompare(labels.roles[b], locale)), labels.roles);
-        options(year, [...new Set(events.flatMap(event => event.date ? [event.date.slice(0, 4)] : []))].sort().reverse());
+        let visible;
+        function changeScope() {
+            visible = events.filter(event => scope.value === 'all' || event.engagement);
+            const distinct = key => [...new Set(visible.map(event => event[key]).filter(Boolean))];
+            options(category, distinct('category').sort((a, b) => labels.categories[a].localeCompare(labels.categories[b], locale)), labels.categories);
+            options(role, distinct('role').sort((a, b) => labels.roles[a].localeCompare(labels.roles[b], locale)), labels.roles);
+            options(year, [...new Set(visible.flatMap(event => event.date ? [event.date.slice(0, 4)] : []))].sort().reverse());
+            render();
+        }
         get('event-filters').hidden = false;
         get('featured-events').replaceChildren(...events.filter(event => event.featured).map(event => card(event, labels)));
 
         function render() {
-            const filtered = events.filter(event => (!category.value || event.category === category.value)
+            const filtered = visible.filter(event => (!category.value || event.category === category.value)
                 && (!year.value || event.date?.startsWith(year.value)) && (!role.value || event.role === role.value));
             archive.replaceChildren(...filtered.map(event => card(event, labels, event.featured ? `archive-${event.id}` : event.id)));
             status.textContent = filtered.length ? labels.results.replace('{count}', new Intl.NumberFormat(locale).format(filtered.length)) : labels.noResults;
         }
 
         [category, year, role].forEach(select => select.addEventListener('change', render));
-        render();
+        scope.addEventListener('change', changeScope);
+        changeScope();
     }
 
     function card(event, labels, id = event.id) {
@@ -102,6 +121,7 @@
 
         if (event.image) {
             const image = node('img');
+            if (event.logo) image.dataset.logo = event.logo;
             image.src = new URL(event.image.path, directory);
             image.alt = event.image.alt?.[locale] || labels.imageAlt.replace('{name}', event.name);
             image.loading = 'lazy';
@@ -109,7 +129,8 @@
             article.append(image);
         }
 
-        const heading = node('h3', event.presentationTitle || event.name);
+        const topic = event.topicHeading?.[locale] || event.topicHeading?.en;
+        const heading = node('h3', event.presentationTitle || topic || event.name);
         if (event.titleLanguage) heading.lang = event.titleLanguage;
         article.append(heading);
         const date = event.date ? new Intl.DateTimeFormat(locale, {
@@ -118,19 +139,29 @@
         }).format(new Date(event.date)) : '';
         const country = event.country && new Intl.DisplayNames([locale], {type: 'region'}).of(event.country);
         const location = [event.location, country].filter(Boolean).join(', ');
-        const meta = [...new Set([event.presentationTitle && event.name, event.organizer, date, location].filter(Boolean))];
+        if (date) {
+            const time = node('time', date, 'event-meta');
+            time.dateTime = event.date;
+            article.append(time);
+        }
+        const meta = [...new Set([(event.presentationTitle || topic) && event.name, event.organizer, location].filter(Boolean))];
         if (meta.length) article.append(node('p', meta.join(' · '), 'event-meta'));
-        if (event.description?.[locale]) article.append(node('p', event.description[locale]));
+        const summary = event.description?.[locale] || event.description?.en;
+        if (summary) {
+            const paragraph = node('p', summary);
+            if (!event.description[locale]) paragraph.lang = 'en';
+            article.append(paragraph);
+        }
 
         const links = node('p', null, 'event-sources');
-        for (const [url, label] of [[event.evidenceUrl, labels.viewSource], [event.videoUrl, labels.watch]]) {
+        for (const [url, label] of [[event.evidenceUrl, labels.viewSource], [event.videoUrl, labels.watch], [event.slidesUrl, labels.slides]]) {
             if (!url) continue;
             const source = node('a', label);
             source.href = url;
             source.setAttribute('aria-label', `${label} — ${event.presentationTitle || event.name}`);
             links.append(source);
         }
-        article.append(links);
+        if (links.childElementCount) article.append(links);
         return article;
     }
 

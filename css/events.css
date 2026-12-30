@@ -1,91 +1,54 @@
-body {
-    background-color: #07060e !important
+.content-strip {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    align-items: center;
+    min-height: 95px;
+    container-type: inline-size;
 }
-
-.carousel-item img {
-    height: 80px !important;
-    max-height: 80px !important;
-    display: inline-block;
-    padding: 10px 0;
+.content-strip button {
+    background: transparent;
+    color: #bfbacb;
+    border: 0;
+    height: 44px;
+    border-radius: 50%;
 }
-
+.content-strip button:not([hidden]) { display: grid; place-items: center; padding: 0; }
+.content-strip button:hover { color: white; background: #ffffff14; }
+.content-strip :focus-visible { outline: 2px solid #ffc844; outline-offset: -3px; }
+.strip-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+}
+.strip-track::-webkit-scrollbar { display: none; }
+.strip-track a {
+    flex: 0 0 100%;
+    min-width: 0;
+    padding: 12px;
+    scroll-snap-align: start;
+}
+.strip-track img { display: block; width: 100%; height: 60px; object-fit: contain; }
+@container (min-width: 480px) { .strip-track a { flex-basis: 50%; } }
+@container (min-width: 760px) { .strip-track a { flex-basis: 33.333333%; } }
+@container (min-width: 1040px) { .logo-track a { flex-basis: 25%; } }
 @media (hover: hover) {
-    .carousel-item img {
-        filter: grayscale(100);
-        transition: all 0.4s ease-in-out;
-        display: inline-block;
-        padding: 10px 0;
-    }
-
-    .carousel-item img:hover {
-        filter: none;
-        transform: scale(1.1);
-    }
+    .logo-strip .strip-track img { filter: grayscale(1); }
+    .logo-strip .strip-track a:is(:hover, :focus-visible) img { filter: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .strip-track { scroll-behavior: smooth; }
+    .strip-track img { transition: filter .25s, transform .25s; }
+    .logo-strip .strip-track a:is(:hover, :focus-visible) img { transform: scale(1.05); }
 }
 
-@media (min-width: 768px) {
 
-    /* show 3 items */
-    .carousel-inner .active,
-    .carousel-inner .active+.carousel-item,
-    .carousel-inner .active+.carousel-item+.carousel-item,
-    .carousel-inner .active+.carousel-item+.carousel-item+.carousel-item {
-        display: block;
-    }
+.content-strip { position: relative; }
+.content-strip * { box-sizing: border-box; }
+.content-strip button { cursor: pointer; font: 24px/1 sans-serif; }
+.content-strip .strip-toggle { position: absolute; top: -34px; right: 0; width: 40px; height: 36px; font-size: 15px; }
+body.strip-only { margin: 0; background: #07060e; padding-top: 34px; }
 
-    .carousel-inner .carousel-item.active:not(.carousel-item-right):not(.carousel-item-left),
-    .carousel-inner .carousel-item.active:not(.carousel-item-right):not(.carousel-item-left)+.carousel-item,
-    .carousel-inner .carousel-item.active:not(.carousel-item-right):not(.carousel-item-left)+.carousel-item+.carousel-item,
-    .carousel-inner .carousel-item.active:not(.carousel-item-right):not(.carousel-item-left)+.carousel-item+.carousel-item+.carousel-item {
-        transition: none;
-    }
-
-    .carousel-inner .carousel-item-next,
-    .carousel-inner .carousel-item-prev {
-        position: relative;
-        transform: translate3d(0, 0, 0);
-    }
-
-    .carousel-inner .active.carousel-item+.carousel-item+.carousel-item+.carousel-item+.carousel-item {
-        position: absolute;
-        top: 0;
-        right: -25%;
-        z-index: -1;
-        display: block;
-        visibility: visible;
-    }
-
-    /* left or forward direction */
-    .active.carousel-item-left+.carousel-item-next.carousel-item-left,
-    .carousel-item-next.carousel-item-left+.carousel-item,
-    .carousel-item-next.carousel-item-left+.carousel-item+.carousel-item,
-    .carousel-item-next.carousel-item-left+.carousel-item+.carousel-item+.carousel-item,
-    .carousel-item-next.carousel-item-left+.carousel-item+.carousel-item+.carousel-item+.carousel-item {
-        position: relative;
-        transform: translate3d(-100%, 0, 0);
-        visibility: visible;
-    }
-
-    /* farthest right hidden item must be abso position for animations */
-    .carousel-inner .carousel-item-prev.carousel-item-right {
-        position: absolute;
-        top: 0;
-        left: 0;
-        z-index: -1;
-        display: block;
-        visibility: visible;
-    }
-
-    /* right or prev direction */
-    .active.carousel-item-right+.carousel-item-prev.carousel-item-right,
-    .carousel-item-prev.carousel-item-right+.carousel-item,
-    .carousel-item-prev.carousel-item-right+.carousel-item+.carousel-item,
-    .carousel-item-prev.carousel-item-right+.carousel-item+.carousel-item+.carousel-item,
-    .carousel-item-prev.carousel-item-right+.carousel-item+.carousel-item+.carousel-item+.carousel-item {
-        position: relative;
-        transform: translate3d(100%, 0, 0);
-        visibility: visible;
-        display: block;
-        visibility: visible;
-    }
-}
+.content-strip[hidden] { display: none; }
+.strip-track { grid-column: 2; }

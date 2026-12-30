@@ -2,11 +2,11 @@
   "portfolio": "Federico Navarrete",
   "language": "Langue",
   "title": "Conférences et événements",
-  "intro": "Federico Navarrete intervient sur le développement logiciel, la gestion des coûts du cloud, la littérature salvadorienne et les échanges culturels. Découvrez ses interventions et apparitions publiques documentées.",
+  "intro": "Federico Navarrete intervient sur l’IA, le développement logiciel, les coûts du cloud, les carrières en Europe et la littérature salvadorienne.",
   "browse": "Parcourir les événements",
   "invite": "Réserver un échange de 15 minutes",
   "topics": "Thèmes des interventions",
-  "topicSoftware": "No-code et développement logiciel",
+  "topicSoftware": "IA et développement logiciel",
   "topicCloud": "FinOps et gestion des coûts du cloud",
   "topicCulture": "Folklore salvadorien et échanges culturels",
   "featured": "Sélection d’interventions",
@@ -28,7 +28,9 @@
     "literature": "Littérature et culture",
     "public-speaking": "Prise de parole et leadership",
     "media": "Médias et entretiens",
-    "other": "Autres apparitions"
+    "other": "Autres apparitions",
+    "career": "Carrières",
+    "education": "Éducation"
   },
   "roles": {
     "speaker": "Intervenant",
@@ -41,5 +43,10 @@
     "subject": "Sujet de l’article",
     "author": "Auteur présenté",
     "organizer": "Organisateur"
-  }
+  },
+  "topicCareer": "Faire carrière en Europe",
+  "scope": "Afficher",
+  "speakingOnly": "Conférences et ateliers",
+  "allEvents": "Toutes les apparitions",
+  "slides": "Voir les diapositives"
 }

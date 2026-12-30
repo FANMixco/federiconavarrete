@@ -4,6 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090a0f">
+  <link rel="apple-touch-icon" sizes="180x180" href="../img/favicons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../img/favicons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../img/favicons/favicon-16x16.png">
+  <link rel="mask-icon" href="../img/favicons/safari-pinned-tab.svg" color="#5bbad5">
+  <link rel="manifest" href="../site.webmanifest">
   <title>Speaking &amp; Events | Federico Navarrete</title>
   <meta name="description" content="Explore Federico Navarrete’s documented talks, literary presentations, and public appearances, with event sources and recordings where available.">
   <link rel="canonical" href="https://federiconavarrete.com/pages/speaking.html">
@@ -15,9 +20,9 @@
   <meta property="og:image:alt" content="Federico Navarrete’s portfolio preview">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../css/fonts/montserrat.min.css">
-  <link rel="stylesheet" href="../css/speaking.min.css?v=5">
+  <link rel="stylesheet" href="../css/speaking.min.css?v=7">
   <script src="../js/libs/genericActs.min.js?v=2" defer></script>
-  <script src="../js/libs/speaking.min.js?v=5" defer></script>
+  <script src="../js/libs/speaking.min.js?v=9" defer></script>
 </head>
 <body class="speaking-page">
   <header class="page-width site-header" id="speaking-header">
@@ -35,7 +40,7 @@
   <main class="page-width" id="speaking-profile">
     <section class="intro" aria-labelledby="speaking-title">
       <h1 id="speaking-title" data-text="title">Speaking &amp; Events</h1>
-      <p data-text="intro">Federico Navarrete speaks about software development, cloud cost management, and Salvadoran literature and cultural exchange. Browse his documented engagements and public appearances.</p>
+      <p data-text="intro">Federico Navarrete speaks about AI, software development, cloud costs, careers in Europe and Salvadoran literature.</p>
       <div class="intro-actions">
         <a class="action" href="#archive" data-text="browse">Browse events</a>
         <a class="action secondary" href="https://bit.ly/3PxrbSC" data-text="invite">Book a 15-minute chat</a>
@@ -44,9 +49,10 @@
     <section class="speaking-topics" aria-labelledby="topics-heading">
       <h2 id="topics-heading" data-text="topics">Speaking topics</h2>
       <ul class="topics">
-        <li data-text="topicSoftware">No-code and software development</li>
+        <li data-text="topicSoftware">AI and software development</li>
         <li data-text="topicCloud">FinOps and cloud cost management</li>
         <li data-text="topicCulture">Salvadoran folklore and cultural exchange</li>
+        <li data-text="topicCareer">Careers in Europe</li>
       </ul>
     </section>
     <section class="featured" aria-labelledby="featured-heading">
@@ -57,6 +63,10 @@
       <h2 id="archive-heading" data-text="archive">Events archive</h2>
       <fieldset id="event-filters" class="filters" hidden>
         <legend class="visually-hidden" data-text="filters">Event filters</legend>
+        <label for="filter-scope"><span data-text="scope">Show</span><select id="filter-scope">
+          <option value="speaking" data-text="speakingOnly">Speaking engagements</option>
+          <option value="all" data-text="allEvents">All appearances</option>
+        </select></label>
         <label for="filter-category"><span data-text="category">Category</span><select id="filter-category"></select></label>
         <label for="filter-year"><span data-text="year">Year</span><select id="filter-year"></select></label>
         <label for="filter-role"><span data-text="role">Role</span><select id="filter-role"></select></label>

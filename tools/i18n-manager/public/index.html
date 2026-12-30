@@ -8,12 +8,12 @@
 </head>
 <body>
 <div class="app">
-    <aside class="sidebar">
+    <aside class="sidebar" id="navigationPanel">
         <div class="brand">
             <h1>i18n Manager</h1>
-            <p>Edit source JSON and generate minified files.</p>
+            <p>Edit translations and shared content.</p>
         </div>
-
+        <button id="dashboard">Translation coverage</button>
         <div class="section">
             <div class="section-title">
                 <span>Languages</span>
@@ -28,7 +28,7 @@
 
         <div class="section">
             <div class="section-title">
-                <span>Files</span>
+                <span>Content</span>
                 <span class="count" id="fileCount"></span>
             </div>
             <div class="list" id="files"></div>
@@ -42,6 +42,7 @@
     <main class="main">
         <div class="toolbar">
             <div class="current">
+                <button id="toggleNavigation" aria-controls="navigationPanel" aria-expanded="true">Hide navigation</button>
                 <h2 id="title">Select a JSON file</h2>
                 <p id="subtitle">Choose a language and file to begin.</p>
             </div>
@@ -56,27 +57,131 @@
                 <div class="search-results" id="searchResults" hidden></div>
             </div>
             <div class="actions">
-                <button id="syncMissing" disabled>Sync missing</button>
+                <button id="undo" title="Undo (Ctrl or Cmd + Z)" disabled>Undo</button>
+                <button id="redo" title="Redo (Ctrl or Cmd + Shift + Z)" disabled>Redo</button>
+                <button id="catalogButton" hidden>Shared catalog</button>
+                <button id="reviewFile" hidden>Review translation</button>
+                <button id="importExcel" hidden>Import Excel</button>
+                <input type="file" id="speakerWorkbook" accept=".xlsx" hidden>
+                <button id="syncMissing" disabled>Preview sync</button>
                 <button id="rawToggle" disabled>Raw JSON</button>
                 <button id="validate" disabled>Validate</button>
                 <button id="minifyLanguage" disabled>Minify language</button>
                 <button id="minifyAll">Minify all</button>
-                <button class="primary" id="save" disabled>Save</button>
+                <button class="primary" id="save" title="Save (Ctrl or Cmd + S)" disabled>Save</button>
             </div>
         </div>
         <div class="editor-wrap" id="editorWrap">
-            <div class="empty" id="empty">
-                <div>
-                    <div>No file selected.</div>
-                    <button class="empty-action" id="pickFirst">Open first JSON</button>
-                </div>
+            <div class="empty" id="empty" hidden>
+                <div>Add a file in the sidebar to start editing this language.</div>
             </div>
             <div class="form-editor" id="formEditor" hidden></div>
             <textarea class="raw-editor" id="rawEditor" spellcheck="false" hidden></textarea>
         </div>
-        <div class="status" id="status">Ready.</div>
+        <div class="status" id="status" role="status">Ready.</div>
     </main>
 </div>
+<dialog id="editorPrompt" aria-labelledby="promptTitle">
+    <form method="dialog">
+        <h2 id="promptTitle"></h2>
+        <p id="promptMessage"></p>
+        <input id="promptValue" aria-labelledby="promptTitle" autocomplete="off">
+        <footer>
+            <button type="button" id="promptCancel">Cancel</button>
+            <button class="primary" id="promptAccept" value="accept">Continue</button>
+        </footer>
+    </form>
+</dialog>
+<dialog id="imagePicker" aria-labelledby="pickerTitle">
+    <header>
+        <h2 id="pickerTitle">Choose an image</h2>
+        <button id="pickerClose">Cancel</button>
+    </header>
+    <input type="search" id="pickerSearch" aria-label="Filter images" placeholder="Filter by file name or language">
+    <div id="pickerGrid"></div>
+</dialog>
+<dialog id="catalogDialog" aria-labelledby="catalogTitle">
+    <header>
+        <h2 id="catalogTitle">Shared catalog</h2>
+        <button id="catalogClose">Close</button>
+    </header>
+    <p>Changes apply to languages using the default. Different local values stay in place.</p>
+    <div class="catalog-layout">
+        <nav>
+            <input id="catalogSearch" type="search" aria-label="Find a catalog field" placeholder="Find record, field or value">
+            <div class="list" id="catalogItems"></div>
+        </nav>
+        <section>
+            <h3 id="catalogHeading"></h3>
+            <p id="catalogPath"></p>
+            <label for="catalogValue">Shared default</label>
+            <textarea id="catalogValue" rows="3"></textarea>
+            <p id="catalogImpact"></p>
+            <div id="catalogOverrides"></div>
+            <button id="catalogApply" class="primary" disabled>Save default</button>
+            <p id="catalogMessage" role="status"></p>
+        </section>
+    </div>
+</dialog>
+<dialog id="reviewDialog" aria-labelledby="reviewTitle">
+    <header>
+        <h2 id="reviewTitle">Review translation</h2>
+        <p id="reviewTotals"></p>
+        <div class="review-controls">
+            <select id="reviewFilter" aria-label="Review status"></select>
+            <input id="reviewSearch" type="search" placeholder="Find text or a field" aria-label="Find review entries">
+            <button id="reviewSelect">Select visible</button>
+        </div>
+    </header>
+    <div id="reviewRows"></div>
+    <footer>
+        <span id="reviewMessage" role="status"></span>
+        <button id="reviewReset">Reset</button>
+        <button id="reviewExclude">Exclude</button>
+        <button id="reviewApprove" class="primary">Mark reviewed</button>
+        <button id="reviewClose">Close</button>
+    </footer>
+</dialog>
+<dialog id="syncDialog" aria-labelledby="syncTitle">
+    <header>
+        <h2 id="syncTitle">Preview sync</h2>
+        <p id="syncNote"></p>
+        <input type="search" id="syncFilter" placeholder="Filter by record, field or value" aria-label="Filter changes">
+    </header>
+    <div id="syncPlans"></div>
+    <footer>
+        <div id="syncCount" role="status"></div>
+        <button id="syncCancel">Cancel</button>
+        <button id="syncBack">Back</button>
+        <button id="syncNext" class="primary">Review selected</button>
+    </footer>
+</dialog>
+<dialog id="auditResults">
+    <form method="dialog"><button>Close</button></form>
+    <h2>Validation</h2>
+    <pre></pre>
+</dialog>
+<dialog id="coverage">
+    <form method="dialog"><button>Close</button></form>
+    <h2>Translation coverage</h2>
+    <p>Coverage counts filled text fields, including excluded differences. Review counts track saved decisions separately. Lists without stable IDs count as one review.</p>
+    <div id="report"></div>
+</dialog>
+<script src="/model.js"></script>
+<script src="/coverage.js"></script>
+<script src="/collections.js"></script>
+<script src="/sync-dialog.js"></script>
+<script src="/review-dialog.js"></script>
+<script src="/catalog-dialog.js"></script>
+<script src="/editor-tools.js"></script>
+<dialog id="speakerImportDialog" aria-labelledby="importTitle">
+    <h2 id="importTitle">Import speaking engagements</h2>
+    <p id="importSummary"></p>
+    <div id="importRows"></div>
+    <button id="cancelImport">Cancel</button>
+    <button id="applyImport" class="primary">Apply to draft</button>
+</dialog>
+<script src="/speaker-import.js"></script>
 <script src="/app.js"></script>
 </body>
 </html>

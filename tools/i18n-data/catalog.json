@@ -1,0 +1,740 @@
+{
+	"booksList": {
+		"hp": {
+			"author": "J.K. Rowling",
+			"img": "en/HP",
+			"link": "a.co/d/9wv9OtL"
+		},
+		"mybook1": {
+			"author": "Federico Navarrete",
+			"img": "en/mybook1",
+			"link": "a.co/d/8MMNjnl"
+		},
+		"wf": {
+			"author": "Dale Carnegie",
+			"img": "en/WF",
+			"link": "a.co/d/dv3T0Ij"
+		},
+		"principles": {
+			"author": "Ray Dalio",
+			"img": "en/principles",
+			"link": "a.co/d/12dyVB0"
+		},
+		"ai": {
+			"author": "Kai-Fu Lee",
+			"img": "en/ai",
+			"link": "a.co/d/ftEsNn0"
+		},
+		"moves": {
+			"author": "Patrick Bet-David",
+			"img": "en/moves",
+			"link": "a.co/d/28CuhGD"
+		},
+		"worry": {
+			"author": "Dale Carnegie",
+			"img": "en/worry",
+			"link": "a.co/d/1UC04Jk"
+		},
+		"warming": {
+			"author": "Bill Gates",
+			"img": "en/warming",
+			"link": "a.co/d/d0hNBxA"
+		},
+		"linkedin": {
+			"author": "Natalia Wiechowski",
+			"img": "en/linkedin",
+			"link": "a.co/d/8nNePF0"
+		},
+		"coach": {
+			"author": "Alan Eagle, Eric Schmidt, and Jonathan Rosenberg",
+			"img": "en/coach",
+			"link": "a.co/d/5U5fk5R"
+		},
+		"targeted": {
+			"author": "Brittany Kaiser",
+			"img": "en/targeted",
+			"link": "a.co/d/8KobZ0Q"
+		},
+		"blood": {
+			"author": "John Carreyrou",
+			"img": "en/blood",
+			"link": "a.co/d/8TqTxzm"
+		},
+		"impossible": {
+			"author": "Patrick Bet-David",
+			"img": "en/impossible",
+			"link": "a.co/d/djGl5qn"
+		},
+		"arch": {
+			"author": "Simon Brown",
+			"img": "en/arch",
+			"link": "bit.ly/3I29FjM"
+		},
+		"sm": {
+			"author": "Jeff Patton",
+			"img": "en/sm",
+			"link": "a.co/d/iZOj4V1"
+		},
+		"monk": {
+			"author": "Robin Sharma",
+			"img": "en/monk",
+			"link": "a.co/d/0M1seUO"
+		}
+	},
+	"booksStories": {
+		"volume-1": {
+			"link": "books2read.com/tstories-v1",
+			"image": "book_medium"
+		},
+		"volume-2": {
+			"link": "books2read.com/tstories-v2",
+			"image": "second_medium"
+		},
+		"spanish-mirrors": {
+			"link": "books2read.com/tstories-mirrors",
+			"image": "mirrors_medium"
+		}
+	},
+	"seenOn": {
+		"event-35": {
+			"image": "35",
+			"link": "bit.ly/3DnkfEA"
+		},
+		"event-36": {
+			"image": "36",
+			"link": "bit.ly/3S0Mksd"
+		},
+		"event-1": {
+			"image": "1",
+			"link": "bit.ly/3B6UZkB"
+		},
+		"event-9": {
+			"image": "9",
+			"link": "bit.ly/4dhPsFh"
+		},
+		"event-2": {
+			"image": "2",
+			"link": "bit.ly/3zlqoz1"
+		},
+		"event-10": {
+			"image": "10",
+			"link": "bit.ly/3MMrw1N"
+		},
+		"event-5": {
+			"image": "5",
+			"link": "bit.ly/442bojU"
+		},
+		"event-8": {
+			"image": "8",
+			"link": "bit.ly/4doj0RH"
+		},
+		"event-4": {
+			"image": "4",
+			"link": "bit.ly/3lqNR7Y"
+		},
+		"event-15": {
+			"image": "15",
+			"link": "bit.ly/3XIfcGe"
+		},
+		"event-20": {
+			"image": "20",
+			"link": "bit.ly/47ryEKu"
+		},
+		"event-18": {
+			"image": "18",
+			"link": "bit.ly/3z8pPc0"
+		},
+		"event-16": {
+			"image": "16",
+			"link": "bit.ly/3ZqrvrJ"
+		},
+		"event-14": {
+			"image": "14",
+			"link": "bit.ly/3B6UZkB"
+		},
+		"event-11": {
+			"image": "11",
+			"link": "bit.ly/3B6UZkB"
+		},
+		"event-21": {
+			"image": "21",
+			"link": "bit.ly/4e17qgj"
+		},
+		"event-22": {
+			"image": "22",
+			"link": "bit.ly/4jDhxdv"
+		},
+		"event-23": {
+			"image": "23",
+			"link": "bit.ly/47p0JlP"
+		},
+		"event-19": {
+			"image": "19",
+			"link": "bit.ly/3XCTd1U"
+		},
+		"event-17": {
+			"image": "17",
+			"link": "bit.ly/3XOKMlz"
+		},
+		"event-7": {
+			"image": "7",
+			"link": "bit.ly/3MQMOLQ"
+		},
+		"event-3": {
+			"image": "3",
+			"link": "bit.ly/4deEQaa"
+		},
+		"event-13": {
+			"image": "13",
+			"link": "bit.ly/4evdJsi"
+		},
+		"event-12": {
+			"image": "12",
+			"link": "bit.ly/4eoARsu"
+		},
+		"event-6": {
+			"image": "6",
+			"link": "bit.ly/3ZnpiO1"
+		},
+		"event-24": {
+			"image": "24",
+			"link": "bit.ly/4jDhxdv"
+		},
+		"event-25": {
+			"image": "25",
+			"link": "bit.ly/47wZEbH"
+		},
+		"event-26": {
+			"image": "26",
+			"link": "bit.ly/4ewcUzA"
+		},
+		"event-27": {
+			"image": "27",
+			"link": "bit.ly/3XK7co9"
+		},
+		"event-28": {
+			"image": "28",
+			"link": "bit.ly/4grpYrt"
+		},
+		"event-29": {
+			"image": "29",
+			"link": "bit.ly/4e970Vd"
+		},
+		"event-30": {
+			"image": "30",
+			"link": "bit.ly/3O1b6DT"
+		},
+		"event-31": {
+			"image": "31",
+			"link": "bit.ly/3TrRpYs"
+		},
+		"event-32": {
+			"image": "32",
+			"link": "bit.ly/4gB5j4E"
+		},
+		"event-33": {
+			"image": "33",
+			"link": "bit.ly/47Bv3JQ"
+		},
+		"event-34": {
+			"image": "34",
+			"link": "bit.ly/4dgkTzH"
+		}
+	},
+	"personalProjects": {
+		"mayan-route": {
+			"youTubeID": "2_iI-uGmjcc",
+			"link": "bit.ly/37cTxuR"
+		},
+		"toastmasters-timer": {
+			"youTubeID": "0S8ybMuA4vA",
+			"link": "tmtimer.federiconavarrete.com"
+		},
+		"gravity-now": {
+			"youTubeID": "77KYtHlTrsI",
+			"link": "bit.ly/3XsCTAn"
+		}
+	},
+	"awardsList": {
+		"eu-ai": {
+			"link": "#",
+			"type": "_blank"
+		},
+		"citythons": {
+			"link": "bit.ly/4coX5ud",
+			"type": "_blank"
+		},
+		"samsung": {
+			"link": "bit.ly/31laqDT",
+			"type": "_blank"
+		},
+		"dtm": {
+			"link": "drive.google.com/thumbnail?id=1cUkN42zFwefo2Zu5ySpEeReB4OcwVMYr&sz=w1000",
+			"type": "img"
+		},
+		"distinguished-area": {
+			"link": "drive.google.com/thumbnail?id=1IasVzUhUPxljNh6nUCytaLDi50wb_61e&sz=w1000",
+			"type": "img"
+		},
+		"cisco": {
+			"link": "bit.ly/3b8Tu8J",
+			"type": "iframe"
+		},
+		"nasa": {
+			"link": "bit.ly/3lqNR7Y",
+			"type": "iframe"
+		},
+		"oxford": {
+			"link": "1drv.ms/b/c/32d7bc188cb6401a/ERpAtowYvNcggDI58gMAAAAB4Eo-ynt6gMMRKJkX74ErWQ?e=h8GwsC",
+			"type": "_blank"
+		},
+		"imagine-cup": {
+			"link": "1drv.ms/b/c/32d7bc188cb6401a/ERpAtowYvNcggDIy8QMAAAAB1SsCvQNef4KSKs5kpAkOdQ?e=yuPaQR",
+			"type": "_blank"
+		},
+		"diversity": {
+			"link": "",
+			"type": "_blank"
+		},
+		"tic": {
+			"link": "1drv.ms/i/c/32d7bc188cb6401a/ERpAtowYvNcggDLmJgAAAAABQy8hovsVZwcR017NpPN2pQ?e=YRXFPe",
+			"type": "_blank"
+		}
+	},
+	"articlesList.articles": {
+		"article-1": {
+			"link": "bit.ly/3SZwnk2",
+			"imgID": "green_site",
+			"imgBasicName": "green_site"
+		},
+		"article-2": {
+			"link": "bit.ly/377HDCm",
+			"imgID": "imgArt1",
+			"imgBasicName": "rpas1"
+		}
+	},
+	"articlesList.moreArticles": {
+		"post-1": {
+			"link": "linkedin.com/pulse/why-i-believe-leverage-more-important-than-ever-federico-navarrete--3ji5f"
+		},
+		"post-2": {
+			"link": "linkedin.com/pulse/why-i-always-think-systems-incentives-my-two-cents-navarrete--zsdif"
+		},
+		"post-3": {
+			"link": "linkedin.com/pulse/two-brains-one-vision-how-chatgpt-helped-me-level-up-my-navarrete--ic5gf"
+		},
+		"post-4": {
+			"link": "linkedin.com/pulse/future-software-development-citizen-developers-federico-navarrete"
+		},
+		"post-5": {
+			"link": "linkedin.com/pulse/can-chatgpt-your-copilot-xp-partner-federico-navarrete-"
+		},
+		"post-6": {
+			"link": "linkedin.com/pulse/automation-here-stay-post-covid-19-federico-navarrete"
+		},
+		"post-7": {
+			"link": "linkedin.com/pulse/7-tips-successful-rpas-federico-navarrete"
+		},
+		"post-8": {
+			"link": "linkedin.com/pulse/four-faces-automation-industry-40-federico-navarrete"
+		},
+		"post-9": {
+			"link": "linkedin.com/pulse/low-code-platforms-next-big-thing-federico-navarrete"
+		},
+		"post-10": {
+			"link": "linkedin.com/pulse/should-you-learn-programming-federico-navarrete"
+		},
+		"post-11": {
+			"link": "linkedin.com/pulse/good-bad-ugly-robotic-process-automation-federico-navarrete"
+		},
+		"post-12": {
+			"link": "linkedin.com/pulse/automation-future-workforce-federico-navarrete"
+		},
+		"post-13": {
+			"link": "dev.to/fanmixco/how-to-connect-to-efs-via-cloud-shell-2hh5"
+		},
+		"post-14": {
+			"link": "dev.to/fanmixco/how-to-create-a-ecs-service-more-than-one-target-group-2j2i"
+		},
+		"post-15": {
+			"link": "dev.to/fanmixco/how-to-schedule-rds-instances-turn-onoff-easily-5792"
+		},
+		"post-16": {
+			"link": "dev.to/fanmixco/how-to-connect-your-sql-server-rds-to-your-self-managed-active-directories-windows-authentication-37ac"
+		},
+		"post-17": {
+			"link": "dev.to/fanmixco/how-to-fix-the-cloudwatch-log-stream-resourcenotfoundexception-the-specified-log-group-does-not-exist-in-ecs-1h70"
+		},
+		"post-18": {
+			"link": "dev.to/fanmixco/is-xamarin-dead-36g"
+		},
+		"post-19": {
+			"link": "dev.to/fanmixco/how-to-add-google-translate-to-your-website-59cc"
+		},
+		"post-20": {
+			"link": "dev.to/fanmixco/how-to-update-eventbridge-schedules-with-lambdas-2482"
+		},
+		"post-21": {
+			"link": "dev.to/fanmixco/from-webview-to-webview2-in-uwp-2ehj"
+		},
+		"post-22": {
+			"link": "dev.to/fanmixco/how-to-disable-printing-in-a-website-591n"
+		},
+		"post-23": {
+			"link": "dev.to/fanmixco/how-to-access-efs-folders-from-file-explorer-in-windows-10-using-wsl2-4dl7"
+		},
+		"post-24": {
+			"link": "dev.to/fanmixco/how-to-run-docker-commands-in-cmdpowershell-from-docker-using-wsl2-5h65"
+		},
+		"post-25": {
+			"link": "dev.to/fanmixco/how-to-create-multilingual-static-pages-2ei4"
+		},
+		"post-26": {
+			"link": "dev.to/fanmixco/automatic-token-generation-for-maven-in-codeartifact-in-windows-15k6"
+		},
+		"post-27": {
+			"link": "dev.to/fanmixco/how-to-update-ecs-tasks-revisions-with-aws-cli-26m3"
+		},
+		"post-28": {
+			"link": "dev.to/fanmixco/how-to-schedule-startstop-ec2-instances-managed-by-auto-scaling-groups-3hk2"
+		},
+		"post-29": {
+			"link": "dev.to/fanmixco/guide-for-using-xamaringoogleusermessagingplatform-gdpr-1lkc"
+		},
+		"post-30": {
+			"link": "dev.to/fanmixco/how-to-compile-docker-images-in-windows-without-docker-desktop-using-wsl2-1pk9"
+		},
+		"post-31": {
+			"link": "dev.to/fanmixco/how-to-create-a-tabbed-dialog-in-xamarinandroid-5h2a"
+		},
+		"post-32": {
+			"link": "dev.to/fanmixco/how-to-schedule-ec2-instances-easily-dnh"
+		},
+		"post-33": {
+			"link": "dev.to/fanmixco/bootstrap-5-horizonal-scrolling-tabs-5bgc"
+		},
+		"post-34": {
+			"link": "dev.to/fanmixco/how-to-create-a-nexus-repository-with-windows-containers-e0p"
+		},
+		"post-35": {
+			"link": "dev.to/fanmixco/how-to-sync-efs-and-s3-every-5-min-in-aws-1712"
+		},
+		"post-36": {
+			"link": "dev.to/fanmixco/workaround-to-schedule-aws-ecs-services-4m6b"
+		},
+		"post-37": {
+			"link": "dev.to/fanmixco/how-to-create-a-simple-floating-button-with-xamarin-forms-maui-4k7i"
+		},
+		"post-38": {
+			"link": "dev.to/fanmixco/learn-how-to-connect-to-a-private-amazon-rds-without-ec2-instances-easily-52be"
+		},
+		"post-39": {
+			"link": "dev.to/fanmixco/painless-multi-language-apps-with-angular-425n"
+		},
+		"post-40": {
+			"link": "dev.to/fanmixco/what-is-your-experience-as-a-freelancer-developer-with-tdd-atdd-bdd-and-ci-cd-when-do-you-use-them-how-often-do-you-use-them-2ej9"
+		},
+		"post-41": {
+			"link": "dev.to/fanmixco/how-to-use-bootstrap-modals-in-angular-in-separate-components-2mai"
+		},
+		"post-42": {
+			"link": "dev.to/fanmixco/transfer-data-between-siblings-components-in-angular-a1m"
+		},
+		"post-43": {
+			"link": "dev.to/fanmixco/sales-and-it-42fk"
+		},
+		"post-44": {
+			"link": "dev.to/fanmixco/programming-fatigue-how-it-feels-to-learn-to-code-in-2019-olo"
+		},
+		"post-45": {
+			"link": "dev.to/fanmixco/floating-action-menu-with-xamarin-android-2mha"
+		},
+		"post-46": {
+			"link": "dev.to/fanmixco/fresh-tabs-in-xamarin-android-1cac"
+		},
+		"post-47": {
+			"link": "dev.to/fanmixco/floating-material-search-view-with-xamarin-android-3pd3"
+		},
+		"post-48": {
+			"link": "dev.to/fanmixco/how-to-create-a-splash-screen-in-3-steps-for-xamarin-android-3oa8"
+		},
+		"post-49": {
+			"link": "www.linkedin.com/pulse/automation-future-workforce-7-years-later-federico-navarrete-mq0se/"
+		}
+	},
+	"newsArticlesList.articles": {
+		"news-1": {
+			"link": "bit.ly/442bojU",
+			"imgID": "imgNews1",
+			"imgBasicName": "news1"
+		},
+		"news-2": {
+			"link": "bit.ly/3NODKZ4",
+			"imgID": "imgNews2",
+			"imgBasicName": "news2"
+		},
+		"news-3": {
+			"link": "bit.ly/4jDhxdv",
+			"imgID": "imgNews3",
+			"imgBasicName": "news3"
+		},
+		"news-4": {
+			"link": "bit.ly/3XqY5av",
+			"imgID": "imgNews4",
+			"imgBasicName": "news4"
+		},
+		"news-5": {
+			"link": "bit.ly/3XK7co9",
+			"imgID": "imgNews5",
+			"imgBasicName": "news5"
+		},
+		"news-6": {
+			"link": "bit.ly/3TrRpYs",
+			"imgID": "imgNews6",
+			"imgBasicName": "news6"
+		},
+		"news-7": {
+			"link": "bit.ly/3QiEzgF",
+			"imgID": "imgNews7",
+			"imgBasicName": "news7"
+		},
+		"news-8": {
+			"link": "diarioelsalvador.com/literatura-salvadorena-se-expone-en-marruecos/791030/",
+			"imgID": "imgMarruecos",
+			"imgBasicName": "fair/marruecos"
+		},
+		"news-9": {
+			"link": "rree.gob.sv/literatura-salvadorena-destaca-en-evento-editorial-internacional-en-marruecos/",
+			"imgID": "imgSiel",
+			"imgBasicName": "fair/SIEL"
+		},
+		"news-10": {
+			"link": "www.youtube.com/watch?v=44OsqBcTgIo",
+			"imgID": "imgIndia",
+			"imgBasicName": "fair/india"
+		},
+		"news-11": {
+			"link": "rree.gob.sv/embajada-de-el-salvador-en-turkiye-promueve-a-autor-nacional-en-encuentro-de-literatura-iberoamericana/",
+			"imgID": "imgTurkiye",
+			"imgBasicName": "fair/turkey"
+		},
+		"news-12": {
+			"link": "rree.gob.sv/consulado-general-de-el-salvador-en-espana-promueve-participacion-de-escritor-nacional-en-feria-de-libro-de-madrid/",
+			"imgID": "imgConsuladoEspana",
+			"imgBasicName": "fair/consulado_es"
+		},
+		"news-13": {
+			"link": "rree.gob.sv/embajada-de-el-salvador-en-austria-apoya-obra-de-escritor-salvadoreno-en-feria-del-libro-en-viena/",
+			"imgID": "imgBuchWien",
+			"imgBasicName": "fair/buch_viena"
+		},
+		"news-14": {
+			"link": "diarioelsalvador.com/el-narrador-de-historias-magicas-de-cuscatlan/15042",
+			"imgID": "imgDiarioAlemania",
+			"imgBasicName": "fair/diario_el_salvador"
+		},
+		"news-15": {
+			"link": "rree.gob.sv/embajada-de-el-salvador-en-alemania-presento-el-libro-timeless-stories-of-el-salvador-de-federico-navarrete/",
+			"imgID": "imgEmbajadaAlemania",
+			"imgBasicName": "fair/diario_el_salvador"
+		},
+		"news-16": {
+			"link": "rree.gob.sv/noviembre-es-el-mes-dedicado-a-los-salvadorenos-en-el-exterior/",
+			"imgID": "imgExterior",
+			"imgBasicName": "fair/exterior"
+		}
+	},
+	"organizedEvents.events": {
+		"event-1": {
+			"link": "bit.ly/43ZR9TJ",
+			"imgID": "imgLodzarts",
+			"imgBasicName": "lodzarts"
+		}
+	},
+	"presentationsVideos.presentations": {
+		"talk-1": {
+			"youTubeID": "IcWZ962uYy0"
+		},
+		"talk-2": {
+			"youTubeID": "XJyWAErkNtY"
+		},
+		"talk-3": {
+			"youTubeID": "-c2zayFv14Y"
+		}
+	},
+	"youtubeTrainings.presentations": {
+		"training-1": {
+			"youTubeID": "j8slCjuBKV0"
+		},
+		"training-2": {
+			"youTubeID": "oPg8aIlZJds"
+		},
+		"training-3": {
+			"youTubeID": "9mXanZhm9eo"
+		}
+	},
+	"presentationsLinks.presentations": {
+		"slides-1": {
+			"link": "bit.ly/3zURwzI",
+			"imgID": "imgPPT2",
+			"imgBasicName": "elevator"
+		},
+		"slides-2": {
+			"link": "bit.ly/2WGzfb1",
+			"imgID": "imgPPT1",
+			"imgBasicName": "rfriends"
+		}
+	},
+	"reviewsList.reviews": {
+		"review-1": {
+			"img": "img/photos/nataliawiechowski.jpg",
+			"externalLink": "https://www.drnataliawiechowski.com",
+			"date": "27-05-2019"
+		},
+		"review-2": {
+			"img": "img/photos/gabriela.jpg",
+			"externalLink": "",
+			"date": "03-06-2019"
+		},
+		"review-3": {
+			"img": "img/photos/edgar.jpg",
+			"externalLink": "",
+			"date": "30-10-2016"
+		}
+	},
+	"socialBasicList.socialMedia": {
+		"social-1": {
+			"link": "www.linkedin.com/in/federiconavarrete",
+			"icon": "linkedin",
+			"externalClass": "iconFooter"
+		},
+		"social-2": {
+			"link": "www.youtube.com/@FedericoNavarrete",
+			"icon": "youtube",
+			"externalClass": "iconFooter"
+		},
+		"social-3": {
+			"link": "www.behance.net/federiconavarrete",
+			"icon": "behance",
+			"externalClass": "iconFooter"
+		},
+		"social-4": {
+			"link": "bit.ly/3PxrbSC",
+			"icon": "calendar-today",
+			"externalClass": "iconFooter"
+		}
+	},
+	"socialOthersList.socialMedia": {
+		"channel-1": {
+			"link": "www.tiktok.com/@federicostories",
+			"icon": "tiktok",
+			"externalClass": "iconFooter"
+		},
+		"channel-2": {
+			"link": "apple.co/3NfRDhz",
+			"icon": "podcast-solid",
+			"externalClass": "iconFooter"
+		},
+		"channel-3": {
+			"link": "amzn.to/3Jqgsq1",
+			"icon": "amazon",
+			"externalClass": "iconFooter"
+		},
+		"channel-4": {
+			"link": "spoti.fi/3cD1743",
+			"icon": "spotify",
+			"externalClass": "iconFooter"
+		},
+		"channel-5": {
+			"link": "x.com/FedeStories",
+			"icon": "x",
+			"externalClass": "iconFooter"
+		},
+		"channel-6": {
+			"link": "federicostories.blogspot.com",
+			"icon": "blogger",
+			"externalClass": "iconFooter"
+		},
+		"channel-7": {
+			"link": "www.goodreads.com/fanmixco",
+			"icon": "goodreads-brands",
+			"externalClass": "iconFooter"
+		},
+		"channel-8": {
+			"link": "github.com/FANMixco",
+			"icon": "github",
+			"externalClass": "iconFooter"
+		},
+		"channel-9": {
+			"link": "www.instagram.com/federico_the_consultant",
+			"icon": "instagram",
+			"externalClass": "iconFooter"
+		},
+		"channel-10": {
+			"link": "www.quora.com/profile/Federico-Navarrete-1",
+			"icon": "quora",
+			"externalClass": "iconFooter"
+		},
+		"channel-11": {
+			"link": "stackoverflow.com/users/1928691/federico-navarrete",
+			"icon": "stackoverflow",
+			"externalClass": "iconFooter"
+		},
+		"channel-12": {
+			"link": "dev.to/fanmixco",
+			"icon": "dev-brands",
+			"externalClass": "iconFooter"
+		},
+		"channel-13": {
+			"link": "facebook.com/federicoanavarrete/",
+			"icon": "facebook",
+			"externalClass": "iconFooter"
+		}
+	},
+	"legendsList": {
+		"cadejo": {
+			"img": "cadejo",
+			"link": "federicostories.blogspot.com/2017/10/the-good-and-bad-cadejo.html"
+		},
+		"guirola": {
+			"img": "guirola",
+			"link": "federicostories.blogspot.com/2018/04/the-guirolas-family.html"
+		},
+		"mulus": {
+			"img": "mulus",
+			"link": "federicostories.blogspot.com/2020/10/the-mulus.html"
+		},
+		"arbolario": {
+			"img": "arbolario",
+			"link": "federicostories.blogspot.com/2020/01/the-arbolarios.html"
+		},
+		"knight": {
+			"img": "knight",
+			"link": "federicostories.blogspot.com/2017/10/the-dark-knight.html"
+		},
+		"wagon": {
+			"img": "wagon",
+			"link": "federicostories.blogspot.com/2018/02/the-squeaky-wagon.html"
+		},
+		"cuyancua": {
+			"img": "cuyancua",
+			"link": "federicostories.blogspot.com/2017/11/the-cuyancua.html"
+		},
+		"siguanaba": {
+			"img": "siguanaba",
+			"link": "federicostories.blogspot.com/2020/04/the-hammock-of-siguanaba.html"
+		},
+		"chasca": {
+			"img": "chasca",
+			"link": "federicostories.blogspot.com/2017/12/chasca-virgin-of-water.html"
+		},
+		"treasure": {
+			"img": "treasure",
+			"link": "federicostories.blogspot.com/2020/08/pirate-treasures-of-meanguera-island.html"
+		},
+		"cave": {
+			"img": "cave",
+			"link": "bit.ly/3dLg3wk"
+		}
+	}
+}

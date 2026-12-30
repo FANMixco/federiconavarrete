@@ -1,0 +1,597 @@
+{
+	"articlesList": {
+		"articles": [
+			{
+				"title": "你能让你的网站变得绿色🌳♻🌳吗？ （英语）",
+				"recordId": "article-1"
+			},
+			{
+				"title": "是否有适用于Android/iOS的RPA平台？（英语） 🤔",
+				"recordId": "article-2"
+			}
+		],
+		"moreArticles": [
+			{
+				"title": "Why I Believe Leverage Is More Important Than Ever（英语）",
+				"recordId": "post-1"
+			},
+			{
+				"title": "Why I Always Think in Systems and Incentives: My Two Cents（英语）",
+				"recordId": "post-2"
+			},
+			{
+				"title": "Two Brains, One Vision: How ChatGPT Helped Me Level Up My Work（英语）",
+				"recordId": "post-3"
+			},
+			{
+				"title": "The Future of Software Development: Citizen Developers（英语）",
+				"recordId": "post-4"
+			},
+			{
+				"title": "Can ChatGPT Be Your Copilot and XP Partner?（英语）",
+				"recordId": "post-5"
+			},
+			{
+				"title": "Automation Is Here to Stay Post-COVID-19（英语）",
+				"recordId": "post-6"
+			},
+			{
+				"title": "7 Tips for Successful RPAs（英语）",
+				"recordId": "post-7"
+			},
+			{
+				"title": "The Four Faces of Automation in Industry 4.0（英语）",
+				"recordId": "post-8"
+			},
+			{
+				"title": "Low-Code Platforms: The Next Big Thing?（英语）",
+				"recordId": "post-9"
+			},
+			{
+				"title": "Should You Learn Programming?（英语）",
+				"recordId": "post-10"
+			},
+			{
+				"title": "The Good, the Bad and the Ugly of Robotic Process Automation（英语）",
+				"recordId": "post-11"
+			},
+			{
+				"title": "Automation and the Future Workforce（英语）",
+				"recordId": "post-12"
+			},
+			{
+				"title": "How to connect to EFS via CloudShell（英语）",
+				"recordId": "post-13"
+			},
+			{
+				"title": "How to create an ECS Service with more than one Target Group（英语）",
+				"recordId": "post-14"
+			},
+			{
+				"title": "How to schedule RDS instances (start/stop) easily（英语）",
+				"recordId": "post-15"
+			},
+			{
+				"title": "How to connect your SQL Server RDS to your Self Managed Active Directories (Windows Authentication)（英语）",
+				"recordId": "post-16"
+			},
+			{
+				"title": "How to fix the Cloudwatch log stream: ResourceNotFoundException error from ECS（英语）",
+				"recordId": "post-17"
+			},
+			{
+				"title": "Is Xamarin Dead?（英语）",
+				"recordId": "post-18"
+			},
+			{
+				"title": "How to add Google Translate to your website（英语）",
+				"recordId": "post-19"
+			},
+			{
+				"title": "How to Update EventBridge Schedules with Lambdas（英语）",
+				"recordId": "post-20"
+			},
+			{
+				"title": "From WebView to WebView2 in UWP（英语）",
+				"recordId": "post-21"
+			},
+			{
+				"title": "How to disable printing on a website（英语）",
+				"recordId": "post-22"
+			},
+			{
+				"title": "How to access EFS folders from the Windows File Explorer using WSL2（英语）",
+				"recordId": "post-23"
+			},
+			{
+				"title": "How to run Docker commands in CMD/PowerShell powered by Docker running in WSL2（英语）",
+				"recordId": "post-24"
+			},
+			{
+				"title": "How to create multilingual static pages without frameworks（英语）",
+				"recordId": "post-25"
+			},
+			{
+				"title": "How to Automatically Generate Tokens for CodeArtifact (Maven) in Windows（英语）",
+				"recordId": "post-26"
+			},
+			{
+				"title": "How to update ECS Tasks Revisions with AWS CLI（英语）",
+				"recordId": "post-27"
+			},
+			{
+				"title": "How to schedule EC2 instances managed by Auto Scaling Groups (start/stop)（英语）",
+				"recordId": "post-28"
+			},
+			{
+				"title": "Tutorial for using Xamarin.Google.UserMessagingPlatform (GDPR) for Google AdMob (Android only)（英语）",
+				"recordId": "post-29"
+			},
+			{
+				"title": "How to Create Docker Images in Windows without Docker Desktop using WSL2（英语）",
+				"recordId": "post-30"
+			},
+			{
+				"title": "How to create a tabbed dialog in .NET for Android or Xamarin.Android（英语）",
+				"recordId": "post-31"
+			},
+			{
+				"title": "How to schedule EC2 instances easily (start/stop)（英语）",
+				"recordId": "post-32"
+			},
+			{
+				"title": "Bootstrap 5 horizontal scrolling tabs（英语）",
+				"recordId": "post-33"
+			},
+			{
+				"title": "Create a Nexus Repository with Windows Containers（英语）",
+				"recordId": "post-34"
+			},
+			{
+				"title": "How to sync EFS and S3 every 5 min in AWS（英语）",
+				"recordId": "post-35"
+			},
+			{
+				"title": "How to schedule ECS Services in AWS easily (start/stop)（英语）",
+				"recordId": "post-36"
+			},
+			{
+				"title": "How to create a simple Floating Button with Xamarin.Forms/MAUI（英语）",
+				"recordId": "post-37"
+			},
+			{
+				"title": "How to connect easily to a private Amazon RDS without EC2 instances（英语）",
+				"recordId": "post-38"
+			},
+			{
+				"title": "How to build painless multi-language apps with Angular and ngx-translate（英语）",
+				"recordId": "post-39"
+			},
+			{
+				"title": "What is your experience as a freelancer developer with TDD/ATDD/BDD and CI/CD? When do you use them? How often do you use them?（英语）",
+				"recordId": "post-40"
+			},
+			{
+				"title": "How to use Bootstrap Modals in Angular in separate components（英语）",
+				"recordId": "post-41"
+			},
+			{
+				"title": "Transfer Data between Siblings Components in Angular with RxJS（英语）",
+				"recordId": "post-42"
+			},
+			{
+				"title": "Sales and IT!（英语）",
+				"recordId": "post-43"
+			},
+			{
+				"title": "Programming fatigue. How it feels to learn to code in 2019/2022（英语）",
+				"recordId": "post-44"
+			},
+			{
+				"title": "Floating Action Menu with .NET for Android or Xamarin Android（英语）",
+				"recordId": "post-45"
+			},
+			{
+				"title": "Fresh Tabs in .NET for Android or Xamarin.Android!（英语）",
+				"recordId": "post-46"
+			},
+			{
+				"title": "Floating Material Search View with .NET for Android or Xamarin.Android（英语）",
+				"recordId": "post-47"
+			},
+			{
+				"title": "How to Create a Splash Screen in 3 Steps in .NET for Android or Xamarin.Android（英语）",
+				"recordId": "post-48"
+			},
+			{
+				"title": "Automation and the Future of Work: 7 Years Later",
+				"recordId": "post-49"
+			}
+		]
+	},
+	"awardsList": [
+		{
+			"id": "eu-ai",
+			"title": "2026年欧盟委员会“基于 Drupal Canvas 的人工智能解决方案项目管理卓越荣誉奖”"
+		},
+		{
+			"id": "citythons",
+			"title": "2021《城市》、《埃因霍温》和《汉堡版》排名第一。由欧盟赞助"
+		},
+		{
+			"id": "samsung",
+			"title": "2021 年三星社交组件顶级开发者奖"
+		},
+		{
+			"id": "dtm",
+			"title": "2020年国际演讲会杰出演讲会（DTM）"
+		},
+		{
+			"id": "distinguished-area",
+			"title": "2019年国际演讲会主席杰出区域"
+		},
+		{
+			"id": "cisco",
+			"title": "2016年思科交换机升级挑战赛第一名，“万物互联”"
+		},
+		{
+			"id": "nasa",
+			"title": "2014年NASA SpaceApps挑战赛最具启发性项目前5名"
+		},
+		{
+			"id": "oxford",
+			"title": "第七届牛津辩论赛获胜者：BPO/BPM 的未来是光明还是注定失败？——由 Infosys 波兰主办"
+		},
+		{
+			"id": "imagine-cup",
+			"title": "2016 年 Imagine Cup 波兰赛区世界公民类别前五名 —— 由微软波兰主办"
+		},
+		{
+			"id": "diversity",
+			"title": "领导力多样性黑客松冠军 —— 由 Chappuis Halder & Co. 主办"
+		},
+		{
+			"id": "tic",
+			"title": "2011 年萨尔瓦多 TIC 奖（第一名）—— 由 YABT 和美洲国家组织（OEA）主办"
+		}
+	],
+	"newsArticlesList": {
+		"articles": [
+			{
+				"title": "专业人士对罗兹成功之路的支持（第22页和第23页）",
+				"recordId": "news-1"
+			},
+			{
+				"title": "两名萨尔瓦多人在NASA竞赛中脱颖而出（西班牙语）",
+				"recordId": "news-2"
+			},
+			{
+				"title": "第一位参加马德里著名书展的萨尔瓦多人（西班牙语）",
+				"recordId": "news-3"
+			},
+			{
+				"title": "库斯卡特兰的神奇说书人（西班牙语）",
+				"recordId": "news-4"
+			},
+			{
+				"title": "萨尔瓦多人通过开发技术在波兰取得成功（西班牙语）",
+				"recordId": "news-5"
+			},
+			{
+				"title": "自行车智能 T 恤将提高驾驶安全性 [视频]（波兰语）",
+				"recordId": "news-6"
+			},
+			{
+				"title": "这位萨尔瓦多作家出席马德里书展（西班牙语）",
+				"recordId": "news-7"
+			},
+			{
+				"title": "萨尔瓦多文学在摩洛哥展出（西班牙语）",
+				"recordId": "news-8"
+			},
+			{
+				"title": "萨尔瓦多文学在摩洛哥国际书展上成为焦点（西班牙语）",
+				"recordId": "news-9"
+			},
+			{
+				"title": "《Timeless Stories of El Salvador》亮相新德里塞万提斯学院（西班牙语）",
+				"recordId": "news-10"
+			},
+			{
+				"title": "萨尔瓦多驻土耳其大使馆在伊比利亚美洲文学活动中推广本国作家（西班牙语）",
+				"recordId": "news-11"
+			},
+			{
+				"title": "萨尔瓦多驻西班牙总领事馆推动萨尔瓦多作家参加马德里书展（西班牙语）",
+				"recordId": "news-12"
+			},
+			{
+				"title": "萨尔瓦多驻奥地利大使馆支持萨尔瓦多作家参加维也纳 Buch Wien 书展（西班牙语）",
+				"recordId": "news-13"
+			},
+			{
+				"title": "关于萨尔瓦多神话的书在德国引起轰动（西班牙语）",
+				"recordId": "news-14"
+			},
+			{
+				"title": "萨尔瓦多驻德国大使馆介绍 Federico Navarrete 的《Timeless Stories of El Salvador》（西班牙语）",
+				"recordId": "news-15"
+			},
+			{
+				"title": "十一月是献给海外萨尔瓦多人的月份（西班牙语）",
+				"recordId": "news-16"
+			}
+		]
+	},
+	"organizedEvents": {
+		"events": [
+			{
+				"title": "2019年演讲会A区, 108区",
+				"recordId": "event-1"
+			}
+		]
+	},
+	"personalProjects": [
+		{
+			"id": "mayan-route",
+			"title": "玛雅路线",
+			"timeFrame": "2013年至今",
+			"isActive": true
+		},
+		{
+			"id": "toastmasters-timer",
+			"title": "演讲会计时器",
+			"timeFrame": "2018年至今",
+			"isActive": false
+		},
+		{
+			"id": "gravity-now",
+			"title": "重力现在！",
+			"timeFrame": "2014年至今",
+			"isActive": false
+		}
+	],
+	"presentationsVideos": {
+		"presentations": [
+			{
+				"title": "<a class='text-material-link-dark' href='https://bit.ly/4coX5ud' rel='noreferrer' target='_blank'>获胜团队|格林霍芬团队|挑战3-让城市健康-2021埃因霍温城市马拉松（英文）</a>",
+				"recordId": "talk-1"
+			},
+			{
+				"title": "与Natalia Wiechowski博士的真理时刻（英文）",
+				"recordId": "talk-2"
+			},
+			{
+				"title": "缺失变量（英文）",
+				"recordId": "talk-3"
+			}
+		]
+	},
+	"youtubeTrainings": {
+		"presentations": [
+			{
+				"title": "让我们用 #Codex 自动化您的求职申请（英文）",
+				"recordId": "training-1"
+			},
+			{
+				"title": "让我们用Prezi视频制作精彩的演示文稿（英文）",
+				"recordId": "training-2"
+			},
+			{
+				"title": "是时候升级了⏫ 您的LinkedIn个人资料！（英文）",
+				"recordId": "training-3"
+			}
+		]
+	},
+	"presentationsLinks": {
+		"presentations": [
+			{
+				"title": "终极电梯演讲（英文）",
+				"recordId": "slides-1"
+			},
+			{
+				"title": "机器人是你的朋友吗？（英文）",
+				"recordId": "slides-2"
+			}
+		]
+	},
+	"reviewsList": {
+		"reviews": [
+			{
+				"name": "Dr. Natalia Wiechowski",
+				"review": "弗雷德里克是一个了不起的人，我很高兴在马德里的#DES2019上见到他。我们还为他的TM俱乐部/地区录制了一段关于我的演讲会之旅的采访。弗雷德里克也是一位出色的面试官。他准备充分，是一个很好的倾听者，并根据我们的谈话制作了一个精彩的视频。此外，弗雷德里克似乎是一个真正关心的人，他想增加价值并有所作为。继续努力，谢谢你抽出时间！",
+				"title": "领英🦄|个人品牌专家| Edutainer：通过有机领英营销帮助咨询师发展活力",
+				"isPDF": false,
+				"isActive": true,
+				"recordId": "review-1"
+			},
+			{
+				"name": "Gabriela Roivainen",
+				"review": "我认识国际演讲会的费德里科·纳瓦雷特…在这个组织中，费德里科担任区域总监，负责组织、培训和激励波兰的100多名成员…",
+				"title": "项目质量总监2018/2019在<a target='_blank' class='text-material-link' rel='noreferrer' href='https://www.toastmasters.org' class='text-dark'>国际演讲会</a>，<a class='text-material-link' target='_blank' rel='noreferrer' href='https://toastmastersd108.org' class='text-dark'>108区</a>",
+				"isPDF": true,
+				"pdfLocation": "testimonials/references.pdf",
+				"isActive": false,
+				"recordId": "review-2"
+			},
+			{
+				"name": "Edgar Regalado",
+				"review": "我认识费德里科大约20年了，所以我根据实际经验说，他值得信赖、负责任、聪明，忠于自己的原则。费德里科和我在学校和大学时是同班同学。在这段时间里，我和他建立了牢固的友谊。我与他的亲密交往使我见证了他作为一个人和一名专业人士的惊人成长。他是我所认识的最敏捷的开发人员。他用了同行一半的时间来创建干净、可维护的代码。这是他高度分析的结果个性和对计算机科学的强烈热情<br/><br/>另一方面，费德里科一直在努力培养自己的人际交往能力。为此，他参与了各种需要他发挥领导作用的社区，如微软学生合作伙伴和演讲会。在后者中，费德里科获得了信心，并发展了公共演讲艺术<br/><br/>毫无疑问，费德里科是一个正直的人毫无疑问，费德里科是一个正直的人，拥有一套平衡的技术和人际交往技能。尽管如此，我还是很高兴推荐费德里科。",
+				"title": "德国Deutsche Börse高级Java开发人员",
+				"isPDF": false,
+				"isActive": false,
+				"recordId": "review-3"
+			}
+		]
+	},
+	"servicesList": {
+		"services": [
+			[
+				{
+					"title": "资讯科技顾问",
+					"link": "form.jotform.com/202595846674065",
+					"icon": "laptop-code-solid"
+				},
+				{
+					"title": "主题报告（英语或西班牙语）",
+					"link": "www.cognitoforms.com/f/hkz0rsUoNkGpGQYpoPHBzg/5",
+					"icon": "speaker"
+				}
+			],
+			[
+				{
+					"title": "电梯推介和讲故事培训（英语或西班牙语）",
+					"link": "www.cognitoforms.com/f/hkz0rsUoNkGpGQYpoPHBzg/6",
+					"icon": "chalkboard-teacher-solid"
+				}
+			]
+		]
+	},
+	"socialBasicList": {
+		"socialMedia": [
+			{
+				"title": "LinkedIn",
+				"id": "",
+				"isIcon": false,
+				"recordId": "social-1"
+			},
+			{
+				"title": "YouTube频道",
+				"id": "uTubeLink",
+				"isIcon": false,
+				"recordId": "social-2"
+			},
+			{
+				"title": "我的投资组合",
+				"id": "",
+				"isIcon": false,
+				"recordId": "social-3"
+			},
+			{
+				"title": "用英语跟我见面 (15”)",
+				"id": "",
+				"isIcon": false,
+				"recordId": "social-4"
+			}
+		]
+	},
+	"socialOthersList": {
+		"socialMedia": [
+			{
+				"title": "TikTok",
+				"id": "",
+				"isIcon": false,
+				"recordId": "channel-1"
+			},
+			{
+				"title": "Sharing Your Stories",
+				"isIcon": false,
+				"recordId": "channel-2"
+			},
+			{
+				"title": "Amazon",
+				"isIcon": false,
+				"recordId": "channel-3"
+			},
+			{
+				"title": "Cyber Prophets",
+				"isIcon": false,
+				"recordId": "channel-4"
+			},
+			{
+				"title": "X",
+				"isIcon": false,
+				"recordId": "channel-5"
+			},
+			{
+				"title": "Federico Stories",
+				"isIcon": false,
+				"recordId": "channel-6"
+			},
+			{
+				"title": "Goodreads",
+				"isIcon": false,
+				"recordId": "channel-7"
+			},
+			{
+				"title": "GitHub",
+				"isIcon": false,
+				"recordId": "channel-8"
+			},
+			{
+				"title": "Instagram",
+				"isIcon": false,
+				"recordId": "channel-9"
+			},
+			{
+				"title": "Quora",
+				"isIcon": false,
+				"recordId": "channel-10"
+			},
+			{
+				"title": "StackOverflow",
+				"isIcon": false,
+				"recordId": "channel-11"
+			},
+			{
+				"title": "Dev Community",
+				"isIcon": false,
+				"recordId": "channel-12"
+			},
+			{
+				"title": "Facebook",
+				"id": "",
+				"isIcon": false,
+				"recordId": "channel-13"
+			}
+		]
+	},
+	"softSkills": {
+		"main": [
+			"领导力",
+			"讲故事和电梯推销",
+			"IT咨询与战略",
+			"新兴技术研究",
+			"项目管理",
+			"指导与辅导"
+		],
+		"more": [
+			"展示设计",
+			"员工培训",
+			"团队建设",
+			"收集要求",
+			"创新规划",
+			"业务分析",
+			"组织活动",
+			"创意写作",
+			"文化智慧"
+		]
+	},
+	"techSkills": {
+		"main": [
+			"云架构（AWS）和 FinOps",
+			"绿色网络和移动开发",
+			"Android 和 MAUI",
+			"Angular 20+",
+			"Open AI API / ChatGPT",
+			"C# & .NET Core",
+			"敏捷-Scrum",
+			"CICD — Azure DevOps",
+			"<a href='https://rpa-practices.federiconavarrete.com' target='_blank' class='text-warning' rel='noreferrer'>RPA</a> — UiPath &amp; Automation Anywhere"
+		],
+		"more": [
+			"Azure (PaaS & IaaS)",
+			"Visual Studio & Code",
+			"SQL Server & SQLite",
+			"Google Analytics &amp; Maps API",
+			"ASP MVC",
+			"Entity Framework",
+			"PWA / HTML5 / CSS3 / JS",
+			"UI & UX",
+			"ITSM — ITIL v4",
+			"ATDD",
+			"RESTful Web Services",
+			"Versioning — Git"
+		]
+	}
+}

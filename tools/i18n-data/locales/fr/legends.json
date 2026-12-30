@@ -1,0 +1,54 @@
+{
+	"legendsList": [
+		{
+			"id": "cadejo",
+			"title": "The Good and The Bad Cadejo",
+			"link": "bit.ly/3eSMZTI",
+			"isActive": true
+		},
+		{
+			"id": "treasure",
+			"title": "The Pirate Treasures of Meanguera Island",
+			"link": "bit.ly/3ByeTmB"
+		},
+		{
+			"id": "guirola",
+			"title": "The Guirola Family",
+			"link": "bit.ly/3h2WUrJ"
+		},
+		{
+			"id": "mulus",
+			"title": "The Mulus",
+			"link": "bit.ly/3BAoUQe"
+		},
+		{
+			"id": "arbolario",
+			"title": "The Arbolarios",
+			"link": "bit.ly/3Byf7tX"
+		},
+		{
+			"id": "wagon",
+			"title": "The Squeaky Wagon",
+			"link": "bit.ly/37789L6"
+		},
+		{
+			"id": "cuyancua",
+			"title": "The Cuyancua",
+			"link": "bit.ly/3eWnT6s"
+		},
+		{
+			"id": "siguanaba",
+			"title": "The Siguanaba’s hammock",
+			"link": "bit.ly/2MECcAB"
+		},
+		{
+			"id": "chasca",
+			"title": "Chasca “The virgin of the water”",
+			"link": "bit.ly/2Uj9edI"
+		},
+		{
+			"id": "cave",
+			"title": "The Moon’s Cave"
+		}
+	]
+}

@@ -2,7 +2,19 @@
 
 The portfolio’s existing Presentations section links to [Speaking & Events](https://federiconavarrete.com/pages/speaking.html). The profile loads English, Spanish, French or Chinese using the portfolio’s existing `?lang=` and browser-language selection. The existing portfolio carousel and presentation gallery remain available from their original locations.
 
-## Sources reviewed
+## Current speaking list
+
+[Speaking engagements](../js/data/speaking-engagements.json) is the default view. The initial import contains the 18 rows marked Yes under Is Speaker? in the CV's Honors & Awards sheet. These are first-party statements. Nine IDs match prior archive records. The CV supplies the speaking role even where earlier sources confirmed only attendance or a book listing, including Rabat and Beijing. The historical review below remains unchanged. Six talks were selected for the featured section.
+
+The All appearances filter adds verified records from the earlier dataset, keeping the CV entry on matching IDs. The initial combined view has 28 entries. Use the [manager import workflow](../tools/i18n-manager/README.md#importing-speaking-engagements) for future updates. Other sites can consume the same JSON once deployed.
+
+## Event dates and names
+
+Use Warszawskie Dni Informatyki for all four Warsaw IT Days editions. The linked records document the conference editions. They do not identify individual workshop days. The [2026 conference report](https://www.wcy.wat.edu.pl/pl/node/2894) dates the event to March 19–20. Display March while retaining the workbook match based on the April issue month.
+
+The October 2026 Parliament entry uses a localized editorial question as its heading. The [speaker profile](https://lu.linkedin.com/in/federiconavarrete/fr) gives the month, institutions and subject. The exact day and official session title remain unconfirmed. Keep this separate from FOCUS on FinOps on March 5, 2025.
+
+## Sources reviewed for the historical archive
 
 The [inventory](speaking-inventory.json) identifies each source entry by repository, file and JSON pointer. It includes the entire 36-entry `seenOn` carousel, the additional presentations, training videos, organized events, awards and press sections in `extraInfo.json`, and the Timeless Stories institutional, press and collaboration records. `shared.*` references are resolved against `js/data/links.json`. The audit retains the original references and the redirects observed while reviewing them.
 
@@ -23,10 +35,10 @@ The [normalized dataset](../js/data/speaking-events.json) reconciles 90 source r
 | FOCUS on FinOps | The speaker’s public account identifies his role. Organizing-team accounts corroborate the event, date, and venue. The individual session title was unavailable. |
 | Files, news, and role gaps | OneDrive links, gated institutional notices, some social pages, and unrelated redirects yielded insufficient evidence for a role in several records. Standalone slide decks and training videos were inventoried without inferring event participation. |
 
-## Adding an appearance
+## Adding an appearance to the historical archive
 
 1. Search `js/data/speaking-events.json` for the event, date and organizer before creating a new record. Add new provenance to a matching record, or use a stable, unique identifier for a new one.
 2. Record the original link and its resolved destination. Cite the page or recording that supports the person’s role. Prefer organizer or institutional material. Keep unavailable fields `null` or empty, and record conflicts in `reviewNote`.
-3. Assign `verified`, `partial`, or `unverified`. The public archive displays only `verified` rows. Set `speaking` for an evidenced speaking role and `featured` for selected speaking engagements. A verified award, profile, or participation record can be listed in the archive with its own role.
+3. Assign `verified`, `partial`, or `unverified`. Only verified historical rows supplement the speaking list. Set `speaking` for an evidenced speaking role and `featured` for selected speaking engagements. A verified award, profile, or participation record can be listed in the archive with its own role.
 4. Keep official titles in the source language. Add any custom descriptions in the same record under `description.en`, `.es`, `.fr`, and `.zh`. Add a verified recording URL when available. Use an existing relevant WebP thumbnail or book cover and add localized descriptive alt text when a generic source label is insufficient.
-5. Update the source inventory for material from the two repositories. The carousel and portfolio presentation lists retain their existing data independently because they serve different purposes. The speaking profile uses the normalized dataset as its source of truth and does not run an automatic publication import.
+5. Update the source inventory for material from the two repositories. The carousel and portfolio presentation lists retain their existing data independently because they serve different purposes. The speaking profile merges this archive with the saved engagement list.

@@ -40,6 +40,10 @@
 
 ***
 
+## Editing translations
+
+Run `npm run i18n:manager` with Node.js 22 or newer and open the local address printed in the terminal. The [i18n manager guide](tools/i18n-manager/README.md) explains shared defaults, locale overrides, translation reviews and automated tests.
+
 ## Based on:
 [Start Bootstrap - Freelancer](https://startbootstrap.com/theme/freelancer)
 

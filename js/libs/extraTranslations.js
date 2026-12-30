@@ -250,9 +250,6 @@ const loadSectionIfVisible = () => {
                 case 'newsArticles':
                     loadNewsArticles(fullData.newsArticlesList);
                     break;
-                case 'books':
-                    loadBookPreview();
-                    break;
                 default:
                     break;
             }
@@ -591,9 +588,6 @@ const loadSectionIfVisible = () => {
         }));
     }
 
-    function loadBookPreview() {
-        loadIframe("bookPreview", 'Timeless Stories of El Salvador', `${urlB}read.amazon.com/kp/card?asin=${genericTranslations.bookId}&preview=inline&linkCode=kpe&ref_=cm_sw_r_kb_dp_HJ6YDMXY6BRE1FA9AWE3`, `type="text/html" sandbox="allow-scripts allow-same-origin allow-popups" width="336" height="550" frameborder="0" style="max-width:100%;margin:auto;display:block"`);
-    }
 
     function setWebPImage(id, img) {
         return getPicture(`id='srcWebP${id}'`, `id='srcJPG${id}'`, img);

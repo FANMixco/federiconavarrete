@@ -1,0 +1,184 @@
+{
+	"seenOn": [
+		{
+			"id": "event-35",
+			"title": "EU",
+			"label": "Read more"
+		},
+		{
+			"id": "event-36",
+			"title": "SIEL 2026",
+			"label": "Read more"
+		},
+		{
+			"id": "event-1",
+			"title": "Citython",
+			"label": "Read more"
+		},
+		{
+			"id": "event-9",
+			"title": "Warszawskie Dni Informatyki",
+			"label": "Read more"
+		},
+		{
+			"id": "event-2",
+			"title": "Instituto Cervantes",
+			"label": "Watch it"
+		},
+		{
+			"id": "event-10",
+			"title": "Samsung Dev Spain",
+			"label": "Read more"
+		},
+		{
+			"id": "event-5",
+			"title": "Młodzi w Łodzi",
+			"label": "Download link"
+		},
+		{
+			"id": "event-8",
+			"title": "Career Show",
+			"label": "Read more"
+		},
+		{
+			"id": "event-4",
+			"title": "SpaceApps Challenge - NASA",
+			"label": "Read more"
+		},
+		{
+			"id": "event-15",
+			"title": "Buch Wien",
+			"label": "Read more"
+		},
+		{
+			"id": "event-20",
+			"title": "Toastmasters",
+			"label": "Read more"
+		},
+		{
+			"id": "event-18",
+			"title": "Barcelo Hotel",
+			"label": "Read more"
+		},
+		{
+			"id": "event-16",
+			"title": "Hispanic Society of Victoria",
+			"label": "Read more"
+		},
+		{
+			"id": "event-14",
+			"title": "Smart City",
+			"label": "Read more"
+		},
+		{
+			"id": "event-11",
+			"title": "IST World Congress",
+			"label": "Read more"
+		},
+		{
+			"id": "event-21",
+			"title": "Embassies",
+			"label": "Read more"
+		},
+		{
+			"id": "event-22",
+			"title": "Feria del Libro de Madrid",
+			"label": "Read more"
+		},
+		{
+			"id": "event-23",
+			"title": "Día E en China",
+			"label": "Read more"
+		},
+		{
+			"id": "event-19",
+			"title": "IEEE",
+			"label": "Read more"
+		},
+		{
+			"id": "event-17",
+			"title": "International Boat of Culture",
+			"label": "Read more"
+		},
+		{
+			"id": "event-7",
+			"title": "Imagine Cup",
+			"label": "Read more"
+		},
+		{
+			"id": "event-3",
+			"title": "SwitchUp Challenge",
+			"label": "Read more"
+		},
+		{
+			"id": "event-13",
+			"title": "Hackathon Gobierno Abierto",
+			"label": "Read more"
+		},
+		{
+			"id": "event-12",
+			"title": "WOWZAPP",
+			"label": "Read more"
+		},
+		{
+			"id": "event-6",
+			"title": "TIC Americas",
+			"label": "Download link"
+		},
+		{
+			"id": "event-24",
+			"title": "Diario El Salvador",
+			"label": "Read more"
+		},
+		{
+			"id": "event-25",
+			"title": "Joven 360",
+			"label": "Read more"
+		},
+		{
+			"id": "event-26",
+			"title": "Guanacos.com",
+			"label": "Read more"
+		},
+		{
+			"id": "event-27",
+			"title": "La Prensa Gráfica",
+			"label": "Read more"
+		},
+		{
+			"id": "event-28",
+			"title": "Universidad Don Bosco",
+			"label": "Read more"
+		},
+		{
+			"id": "event-29",
+			"title": "Politechnika Lodzka",
+			"label": "Download link"
+		},
+		{
+			"id": "event-30",
+			"title": "Radio Lodz",
+			"label": "Read more"
+		},
+		{
+			"id": "event-31",
+			"title": "Portal Komunity",
+			"label": "Read more"
+		},
+		{
+			"id": "event-32",
+			"title": "WP Tech",
+			"label": "Read more"
+		},
+		{
+			"id": "event-33",
+			"title": "Nauka",
+			"label": "Read more"
+		},
+		{
+			"id": "event-34",
+			"title": "Dzien",
+			"label": "Read more"
+		}
+	]
+}

@@ -1,156 +1,82 @@
-/*
-    CC 2.0 License Iatek LLC 2018
-    Attribution required
-*/
-
-body {
-    background: #07060e !important
+.book-track a { padding: 8px; }
+.book-track img { height: 230px; object-fit: contain; }
+@container (min-width: 860px) { .book-track a { flex-basis: 25%; } }
+@container (min-width: 1040px) { .book-track a { flex-basis: 20%; } }
+@container (min-width: 1200px) { .book-track a { flex-basis: 16.666667%; } }
+#books .foldable-books { display: block; container-type: inline-size; min-width: 0; }
+#books #bookHeading .title-label {
+    min-width: 0;
+    line-height: 1.12;
+    white-space: normal;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
 }
-
-img {
-    max-height: 230px !important
+@container (max-width: 600px) {
+    #books #bookHeading {
+        flex-direction: column;
+        gap: .5rem;
+        font-size: clamp(1.25rem, 8cqi, 2rem) !important;
+    }
+    #books #bookHeading .title-label { max-width: 100%; }
 }
-
-@media (min-width:768px) and (max-width:991px) {
-    .carousel-inner .active.col-md-4.carousel-item+.carousel-item+.carousel-item+.carousel-item {
-        position: absolute;
-        top: 0;
-        right: -33.3333%;
-        z-index: -1;
-        display: block;
-        visibility: visible
-    }
+#bookPreview {
+    width: min(100%, 22rem);
+    margin-inline: auto;
+    background: #fff;
+    color: #172131;
+    padding: .4rem;
+    border-radius: .65rem;
+    text-align: center;
 }
-
-@media (min-width:576px) and (max-width:768px) {
-    .carousel-inner .active.col-sm-6.carousel-item+.carousel-item+.carousel-item {
-        position: absolute;
-        top: 0;
-        right: -50%;
-        z-index: -1;
-        display: block;
-        visibility: visible
-    }
+#bookPreview .sample-cover, #bookPreview img { display: block; width: 100%; height: auto; }
+#bookPreview img { border-radius: .35rem; object-fit: contain; }
+.sample-actions { display: grid; grid-template-columns: 1fr 1fr auto; gap: .35rem; margin-top: .5rem; }
+#bookPreview .sample-actions > * {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: .5rem;
+    border: 1px solid #596272;
+    border-radius: 2rem;
+    color: #172131;
+    background: white;
+    font: 600 .9rem/1.25 Montserrat, sans-serif;
+    text-decoration: none;
+    overflow-wrap: anywhere;
 }
-
-@media (min-width:576px) {
-    .carousel-item {
-        margin-right: 0
+#bookPreview .sample-actions .sample-buy { background: #252f40; color: white; }
+#bookPreview .sample-actions > :hover { background: #ffcd52; color: #171622; }
+#bookPreview :focus-visible { outline: 2px solid #172131; outline-offset: 2px; }
+@media (prefers-color-scheme: dark) {
+    #bookPreview {
+        background: var(--darkest-gray);
+        color: var(--beige);
+        border: 1px solid #30343f;
     }
-
-    .carousel-inner .active+.carousel-item {
-        display: block
+    #bookPreview .sample-actions > * {
+        background: transparent;
+        color: var(--beige);
+        border-color: #aab2bf;
     }
-
-    .carousel-inner .carousel-item.active:not(.carousel-item-right):not(.carousel-item-left),
-    .carousel-inner .carousel-item.active:not(.carousel-item-right):not(.carousel-item-left)+.carousel-item {
-        transition: none
+    #bookPreview .sample-actions .sample-buy {
+        background: #ffcd52;
+        color: #171622;
+        border-color: #ffcd52;
     }
-
-    .carousel-inner .carousel-item-next {
-        position: relative;
-        transform: translate3d(0, 0, 0)
+    #bookPreview .sample-actions > :hover {
+        color: #ffcd52;
+        border-color: #ffcd52;
+        background: #292419;
     }
-
-    .active.carousel-item-left+.carousel-item-next.carousel-item-left,
-    .carousel-item-next.carousel-item-left+.carousel-item,
-    .carousel-item-next.carousel-item-left+.carousel-item+.carousel-item {
-        position: relative;
-        transform: translate3d(-100%, 0, 0);
-        visibility: visible
+    #bookPreview .sample-actions .sample-buy:hover {
+        background: #ffdf8a;
+        color: #171622;
     }
-
-    .carousel-inner .carousel-item-prev.carousel-item-right {
-        position: absolute;
-        top: 0;
-        left: 0;
-        z-index: -1;
-        display: block;
-        visibility: visible
-    }
-
-    .active.carousel-item-right+.carousel-item-prev.carousel-item-right,
-    .carousel-item-prev.carousel-item-right+.carousel-item,
-    .carousel-item-prev.carousel-item-right+.carousel-item+.carousel-item {
-        position: relative;
-        transform: translate3d(100%, 0, 0);
-        display: block;
-        visibility: visible
-    }
+    #bookPreview :focus-visible { outline-color: #ffcd52; }
 }
-
-@media (min-width:768px) {
-    .carousel-inner .active+.carousel-item+.carousel-item {
-        display: block
-    }
-
-    .carousel-inner .carousel-item.active:not(.carousel-item-right):not(.carousel-item-left)+.carousel-item+.carousel-item {
-        transition: none
-    }
-
-    .carousel-inner .carousel-item-next {
-        position: relative;
-        transform: translate3d(0, 0, 0)
-    }
-
-    .carousel-item-next.carousel-item-left+.carousel-item+.carousel-item+.carousel-item {
-        position: relative;
-        transform: translate3d(-100%, 0, 0);
-        visibility: visible
-    }
-
-    .carousel-item-prev.carousel-item-right+.carousel-item+.carousel-item+.carousel-item {
-        position: relative;
-        transform: translate3d(100%, 0, 0);
-        display: block;
-        visibility: visible
-    }
+@container (max-width: 340px) {
+    .sample-actions { grid-template-columns: 1fr auto; }
+    .sample-buy { grid-column: 1 / -1; }
 }
-
-@media (min-width:991px) {
-    .carousel-inner .active+.carousel-item+.carousel-item+.carousel-item {
-        display: block
-    }
-
-    .carousel-inner .carousel-item.active:not(.carousel-item-right):not(.carousel-item-left)+.carousel-item+.carousel-item+.carousel-item,
-    .carousel-inner .carousel-item.active:not(.carousel-item-right):not(.carousel-item-left)+.carousel-item+.carousel-item+.carousel-item+.carousel-item,
-    .carousel-inner .carousel-item.active:not(.carousel-item-right):not(.carousel-item-left)+.carousel-item+.carousel-item+.carousel-item+.carousel-item+.carousel-item {
-        transition: none
-    }
-
-    .carousel-item-prev.carousel-item-right+.carousel-item+.carousel-item+.carousel-item+.carousel-item {
-        position: relative;
-        transform: translate3d(100%, 0, 0);
-        display: block;
-        visibility: visible
-    }
-
-    .carousel-inner .active+.carousel-item+.carousel-item+.carousel-item+.carousel-item,
-    .carousel-inner .active+.carousel-item+.carousel-item+.carousel-item+.carousel-item+.carousel-item {
-        display: block
-    }
-
-    .carousel-inner .active.carousel-item+.carousel-item+.carousel-item+.carousel-item+.carousel-item+.carousel-item+.carousel-item {
-        position: absolute;
-        top: 0;
-        right: -16.666666666%;
-        z-index: -1;
-        display: block;
-        visibility: visible
-    }
-
-    .carousel-item-next.carousel-item-left+.carousel-item+.carousel-item+.carousel-item+.carousel-item,
-    .carousel-item-next.carousel-item-left+.carousel-item+.carousel-item+.carousel-item+.carousel-item+.carousel-item {
-        position: relative;
-        transform: translate3d(-100%, 0, 0);
-        visibility: visible
-    }
-
-    .carousel-item-prev.carousel-item-right+.carousel-item+.carousel-item+.carousel-item+.carousel-item+.carousel-item,
-    .carousel-item-prev.carousel-item-right+.carousel-item+.carousel-item+.carousel-item+.carousel-item+.carousel-item+.carousel-item {
-        position: relative;
-        transform: translate3d(100%, 0, 0);
-        display: block;
-        visibility: visible
-    }
-}
+@media (max-width: 520px) { #contactMeFloat.over-book-actions { visibility: hidden; } }

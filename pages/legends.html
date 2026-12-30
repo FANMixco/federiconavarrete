@@ -1,26 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
-   <head>
-      <link href="../vendor/bootstrap-4/css/legends/bootstrap.min.css" rel="stylesheet" />
-      <link href="../css/legends.min.css" rel="stylesheet" />
-      <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.slim.min.js"></script>
-      <script src="../vendor/bootstrap-4/js/bootstrap_min_passive.min.js"></script>
-   </head>
-   <body>
-      <div class="container-fluid">
-         <div id="legendsCarousel" class="carousel slide" data-ride="carousel" data-interval="900000" data-touch="true">
-            <div class="carousel-inner row w-100 mx-auto" id="divLegends"></div>
-            <a class="carousel-control-prev" href="#legendsCarousel" role="button" data-slide="prev">
-               <img class="text-muted" loading="lazy" src="../img/icons/website/chevron-left-solid.svg" style="width: 13.34px; height: 22px; filter:invert(0.5)" />
-               <span class="sr-only">Previous</span>
-            </a>
-            <a class="carousel-control-next" href="#legendsCarousel" role="button" data-slide="next">
-               <img class="text-muted" loading="lazy" src="../img/icons/website/chevron-right-solid.svg" style="width: 13.34px; height: 22px; filter:invert(0.5)" />
-               <span class="sr-only">Next</span>
-            </a>
-         </div>
-      </div>
-      <script src="../js/libs/translationsLegends.min.js"></script>
-      <link href="../css/fonts/montserrat.min.css" rel="stylesheet" media="print" onload="this.media='all'" />
-   </body>
+<head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <title>Salvadoran legends</title>
+   <link href="../css/events.min.css?v=4" rel="stylesheet">
+   <script src="../js/libs/genericActs.min.js?v=2"></script>
+   <script src="../js/libs/contentStrip.min.js" defer></script>
+   <script src="../js/libs/translationsLegends.min.js?v=2" defer></script>
+   <link href="../css/legends.min.css?v=2" rel="stylesheet">
+   <link href="../css/fonts/montserrat.min.css" rel="stylesheet">
+</head>
+<body class="strip-only legends-only">
+   <div class="content-strip legend-strip" id="legendsCarousel" role="region" aria-label="Salvadoran legends">
+   <button type="button" data-title-translation="previous" aria-controls="legendTrack" hidden>
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M16 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg>
+   </button>
+   <div class="strip-track legend-track" id="legendTrack"></div>
+   <button type="button" data-title-translation="next" aria-controls="legendTrack" hidden>
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M8 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg>
+   </button>
+</div>
+</body>
 </html>
